@@ -18,22 +18,33 @@ abstract final class AppTheme {
       brightness: brightness,
       primary: isLight ? AppColors.lightPrimaryStrong : AppColors.darkPrimary,
       onPrimary: isLight ? AppColors.lightOnPrimary : AppColors.darkOnPrimary,
-      primaryContainer: isLight ? AppColors.lightPrimarySoft : AppColors.darkPrimarySoft,
-      onPrimaryContainer: isLight ? AppColors.lightOnPrimarySoft : AppColors.darkOnPrimarySoft,
+      primaryContainer:
+          isLight ? AppColors.lightPrimarySoft : AppColors.darkPrimarySoft,
+      onPrimaryContainer:
+          isLight ? AppColors.lightOnPrimarySoft : AppColors.darkOnPrimarySoft,
       secondary: isLight ? AppColors.lightPrimary : AppColors.darkPrimaryStrong,
       onSecondary: isLight ? AppColors.lightOnPrimary : AppColors.darkOnPrimary,
-      secondaryContainer: isLight ? AppColors.lightPrimarySoft : AppColors.darkPrimarySoft,
-      onSecondaryContainer: isLight ? AppColors.lightOnPrimarySoft : AppColors.darkOnPrimarySoft,
+      secondaryContainer:
+          isLight ? AppColors.lightSurfaceMuted : AppColors.darkSurfaceMuted,
+      onSecondaryContainer:
+          isLight ? AppColors.lightTextPrimary : AppColors.darkTextPrimary,
       error: isLight ? AppColors.lightDanger : AppColors.darkDanger,
       onError: isLight ? AppColors.lightOnPrimary : AppColors.darkOnPrimary,
-      errorContainer: isLight ? AppColors.lightDangerSoft : AppColors.darkDangerSoft,
-      onErrorContainer: isLight ? AppColors.lightOnDangerSoft : AppColors.darkOnDangerSoft,
+      errorContainer:
+          isLight ? AppColors.lightDangerSoft : AppColors.darkDangerSoft,
+      onErrorContainer:
+          isLight ? AppColors.lightOnDangerSoft : AppColors.darkOnDangerSoft,
       surface: isLight ? AppColors.lightSurface : AppColors.darkSurface,
-      onSurface: isLight ? AppColors.lightTextPrimary : AppColors.darkTextPrimary,
-      onSurfaceVariant: isLight ? AppColors.lightTextSecondary : AppColors.darkTextSecondary,
+      onSurface:
+          isLight ? AppColors.lightTextPrimary : AppColors.darkTextPrimary,
+      surfaceContainerHighest:
+          isLight ? AppColors.lightSurfaceMuted : AppColors.darkSurfaceMuted,
+      onSurfaceVariant:
+          isLight ? AppColors.lightTextSecondary : AppColors.darkTextSecondary,
       outline: isLight ? AppColors.lightBorder : AppColors.darkBorder,
-      outlineVariant: isLight ? AppColors.lightBorderStrong : AppColors.darkBorderStrong,
-      scrim: isLight ? const Color(0x7330262B) : const Color(0xA6000000),
+      outlineVariant:
+          isLight ? AppColors.lightBorderStrong : AppColors.darkBorderStrong,
+      scrim: isLight ? const Color(0x73231A1F) : const Color(0xA6000000),
     );
 
     final baseTextTheme = GoogleFonts.plusJakartaSansTextTheme(
@@ -59,7 +70,7 @@ abstract final class AppTheme {
       ),
       titleLarge: baseTextTheme.titleLarge?.copyWith(
         fontSize: 18,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w700,
         height: 26 / 18,
         letterSpacing: -0.1,
       ),
@@ -85,7 +96,7 @@ abstract final class AppTheme {
       ),
       bodySmall: baseTextTheme.bodySmall?.copyWith(
         fontSize: 12,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w500,
         height: 18 / 12,
         letterSpacing: 0.1,
         color: colorScheme.onSurfaceVariant,
@@ -102,18 +113,20 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: isLight ? AppColors.lightBackground : AppColors.darkBackground,
+      scaffoldBackgroundColor:
+          isLight ? AppColors.lightBackground : AppColors.darkBackground,
       textTheme: textTheme,
       extensions: [
         isLight ? AppSemanticColors.light : AppSemanticColors.dark,
       ],
       appBarTheme: AppBarTheme(
-        backgroundColor: isLight ? AppColors.lightBackground : AppColors.darkBackground,
+        backgroundColor: colorScheme.surface,
         foregroundColor: colorScheme.onSurface,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: textTheme.titleLarge,
+        shape: Border(bottom: BorderSide(color: colorScheme.outline)),
       ),
       cardTheme: CardThemeData(
         color: colorScheme.surface,
@@ -129,6 +142,107 @@ abstract final class AppTheme {
         thickness: 1,
         space: 1,
       ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: colorScheme.primary,
+          foregroundColor: colorScheme.onPrimary,
+          minimumSize: const Size(0, 48),
+          textStyle: textTheme.titleSmall,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.sm),
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: colorScheme.primary,
+          backgroundColor: colorScheme.surface,
+          minimumSize: const Size(0, 46),
+          side: BorderSide(color: colorScheme.outlineVariant, width: 1.25),
+          textStyle: textTheme.titleSmall,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.sm),
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: colorScheme.primary,
+          textStyle: textTheme.titleSmall,
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.selected)) {
+              return colorScheme.primary;
+            }
+            return colorScheme.surface;
+          }),
+          foregroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.selected)) {
+              return colorScheme.onPrimary;
+            }
+            return colorScheme.onSurface;
+          }),
+          side: WidgetStatePropertyAll(
+            BorderSide(color: colorScheme.outlineVariant, width: 1.2),
+          ),
+          textStyle: WidgetStatePropertyAll(textTheme.titleSmall),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.sm),
+            ),
+          ),
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colorScheme.onPrimary;
+          }
+          return colorScheme.onSurfaceVariant;
+        }),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colorScheme.primary;
+          }
+          return colorScheme.surfaceContainerHighest;
+        }),
+        trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colorScheme.primary;
+          }
+          return colorScheme.outlineVariant;
+        }),
+      ),
+      listTileTheme: ListTileThemeData(
+        iconColor: colorScheme.onSurfaceVariant,
+        textColor: colorScheme.onSurface,
+        subtitleTextStyle: textTheme.bodySmall,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: colorScheme.surface,
+        indicatorColor: colorScheme.primaryContainer,
+        elevation: 0,
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final isSelected = states.contains(WidgetState.selected);
+          return IconThemeData(
+            color: isSelected
+                ? colorScheme.onPrimaryContainer
+                : colorScheme.onSurfaceVariant,
+          );
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final isSelected = states.contains(WidgetState.selected);
+          return textTheme.labelSmall?.copyWith(
+            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+            color: isSelected
+                ? colorScheme.primary
+                : colorScheme.onSurfaceVariant,
+          );
+        }),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: colorScheme.surface,
@@ -138,18 +252,15 @@ abstract final class AppTheme {
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.sm),
-          borderSide: BorderSide(color: colorScheme.outline),
+          borderSide: BorderSide(color: colorScheme.outlineVariant),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.sm),
-          borderSide: BorderSide(color: colorScheme.outline),
+          borderSide: BorderSide(color: colorScheme.outlineVariant),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.sm),
-          borderSide: BorderSide(
-            color: isLight ? AppColors.lightPrimary : AppColors.darkPrimary,
-            width: 1.5,
-          ),
+          borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.sm),

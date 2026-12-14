@@ -1,23 +1,21 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppColors {
-  // Light Mode Palette
-  static const Color lightPrimary = Color(0xFFC96F91);
-  static const Color lightPrimaryStrong = Color(0xFFA94F73);
-  static const Color lightPrimarySoft = Color(0xFFF8E8EE);
+  static const Color lightPrimary = Color(0xFFB5567B);
+  static const Color lightPrimaryStrong = Color(0xFF8F3559);
+  static const Color lightPrimarySoft = Color(0xFFF0D5E0);
   static const Color lightOnPrimary = Color(0xFFFFFFFF);
-  static const Color lightOnPrimarySoft = Color(0xFF8F3D5E);
-  static const Color lightBackground = Color(0xFFFFF9FA);
-  static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightSurfaceRaised = Color(0xFFFFFDFD);
-  static const Color lightSurfaceMuted = Color(0xFFF6EFF2);
-  static const Color lightTextPrimary = Color(0xFF30262B);
-  static const Color lightTextSecondary = Color(0xFF786A71);
-  static const Color lightTextTertiary = Color(0xFF96878F);
-  static const Color lightBorder = Color(0xFFEEDDE4);
-  static const Color lightBorderStrong = Color(0xFFD9BFC9);
+  static const Color lightOnPrimarySoft = Color(0xFF661E3C);
+  static const Color lightBackground = Color(0xFFF4ECEF);
+  static const Color lightSurface = Color(0xFFFFFCFD);
+  static const Color lightSurfaceRaised = Color(0xFFFFFFFF);
+  static const Color lightSurfaceMuted = Color(0xFFE9DFE3);
+  static const Color lightTextPrimary = Color(0xFF231A1F);
+  static const Color lightTextSecondary = Color(0xFF594B52);
+  static const Color lightTextTertiary = Color(0xFF7A6A72);
+  static const Color lightBorder = Color(0xFFD5C2CA);
+  static const Color lightBorderStrong = Color(0xFFB398A4);
 
-  // Dark Mode Palette
   static const Color darkPrimary = Color(0xFFE39AB4);
   static const Color darkPrimaryStrong = Color(0xFFF0B4C9);
   static const Color darkPrimarySoft = Color(0xFF452B37);
@@ -33,21 +31,19 @@ abstract final class AppColors {
   static const Color darkBorder = Color(0xFF493B43);
   static const Color darkBorderStrong = Color(0xFF63505B);
 
-  // Semantic — Light
-  static const Color lightSuccess = Color(0xFF3B7A57);
-  static const Color lightSuccessSoft = Color(0xFFEAF4EE);
-  static const Color lightOnSuccessSoft = Color(0xFF26533A);
-  static const Color lightWarning = Color(0xFF9E5C0E);
-  static const Color lightWarningSoft = Color(0xFFFDF3E3);
-  static const Color lightOnWarningSoft = Color(0xFF704008);
-  static const Color lightDanger = Color(0xFFC4454D);
-  static const Color lightDangerSoft = Color(0xFFFDECEE);
-  static const Color lightOnDangerSoft = Color(0xFF8A262D);
-  static const Color lightInfo = Color(0xFF4A6B8A);
-  static const Color lightInfoSoft = Color(0xFFEDF3F8);
-  static const Color lightOnInfoSoft = Color(0xFF2E4860);
+  static const Color lightSuccess = Color(0xFF2F6F4E);
+  static const Color lightSuccessSoft = Color(0xFFE2F1E8);
+  static const Color lightOnSuccessSoft = Color(0xFF1E4A33);
+  static const Color lightWarning = Color(0xFF945208);
+  static const Color lightWarningSoft = Color(0xFFFAECD6);
+  static const Color lightOnWarningSoft = Color(0xFF633604);
+  static const Color lightDanger = Color(0xFFBA3841);
+  static const Color lightDangerSoft = Color(0xFFFBE2E5);
+  static const Color lightOnDangerSoft = Color(0xFF7D1E25);
+  static const Color lightInfo = Color(0xFF3E5F7E);
+  static const Color lightInfoSoft = Color(0xFFE3EDF6);
+  static const Color lightOnInfoSoft = Color(0xFF253E54);
 
-  // Semantic — Dark
   static const Color darkSuccess = Color(0xFF7BC49B);
   static const Color darkSuccessSoft = Color(0xFF1F3529);
   static const Color darkOnSuccessSoft = Color(0xFFBBE6CD);
@@ -61,7 +57,6 @@ abstract final class AppColors {
   static const Color darkInfoSoft = Color(0xFF1E2C38);
   static const Color darkOnInfoSoft = Color(0xFFC4DDF2);
 
-  // Detection Overlay Slots
   static const Color overlaySlotA = Color(0xFF00A8C6);
   static const Color overlaySlotB = Color(0xFFE69F00);
   static const Color overlaySlotC = Color(0xFF7C5CFF);
