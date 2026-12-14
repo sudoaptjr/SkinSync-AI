@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:skinsync_ai/features/red_flag/presentation/red_flag_detail_screen.dart';
+import 'package:skinsync_ai/features/education/presentation/education_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:skinsync_ai/core/constants/app_constants.dart';
 import 'package:skinsync_ai/features/auth/presentation/consent_screen.dart';
 import 'package:skinsync_ai/features/auth/presentation/login_screen.dart';
+import 'package:skinsync_ai/features/diary/presentation/diary_screen.dart';
 import 'package:skinsync_ai/features/auth/presentation/onboarding_screen.dart';
 import 'package:skinsync_ai/features/auth/presentation/register_screen.dart';
 import 'package:skinsync_ai/features/auth/presentation/splash_screen.dart';
@@ -30,6 +33,15 @@ abstract final class AppRoutes {
 final GoRouter appRouter = GoRouter(
   initialLocation: AppRoutes.splash,
   routes: [
+    GoRoute(path: '/red-flag', builder: (context, state) => const RedFlagDetailScreen()),
+          GoRoute(
+            path: '/education',
+            builder: (context, state) => const EducationScreen(),
+          ),
+          GoRoute(
+            path: '/diary',
+            builder: (context, state) => const DiaryScreen(),
+          ),
     GoRoute(path: AppRoutes.splash, builder: (context, state) => const SplashScreen()),
     GoRoute(path: AppRoutes.onboarding, builder: (context, state) => const OnboardingScreen()),
     GoRoute(path: AppRoutes.login, builder: (context, state) => const LoginScreen()),

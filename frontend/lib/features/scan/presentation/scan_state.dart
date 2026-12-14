@@ -165,6 +165,10 @@ class ScanMockNotifier extends StateNotifier<ScanMockState> {
   void discardDraft() {
     state = state.copyWith(clearDraft: true);
   }
+
+  void clearHistory() {
+    state = state.copyWith(history: const [], clearDraft: true);
+  }
 }
 
 final scanMockProvider =

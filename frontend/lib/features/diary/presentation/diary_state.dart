@@ -79,6 +79,10 @@ class DiaryMockNotifier extends StateNotifier<List<DiaryEntryItem>> {
   void deleteEntry(String id) {
     state = state.where((e) => e.id != id).toList();
   }
+
+  void clearEntries() {
+    state = const [];
+  }
 }
 
 final diaryMockProvider =

@@ -18,13 +18,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   bool _simulateWithHistory = false;
   bool _simulateRedFlag = false;
 
-  void _showModuleComingNext(String moduleName) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Modul $moduleName akan dibuat pada langkah berikutnya.'),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +84,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
           if (_simulateRedFlag) ...[
             _RedFlagHomeBanner(
-              onTap: () => _showModuleComingNext('Red Flag Alert Detail'),
+              onTap: () => context.push('/red-flag'),
             ),
             const SizedBox(height: AppSpacing.md),
           ],
@@ -247,7 +240,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     : 'Belum ada catatan harian. Mulai catat kebiasaan Anda.',
               ),
               trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => _showModuleComingNext('Skin Diary'),
+              onTap: () => context.push('/diary'),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -264,7 +257,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 'Panduan dasar merawat kulit berjerawat & mengenal jenis lesi.',
               ),
               trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => _showModuleComingNext('Education'),
+              onTap: () => context.push('/education'),
             ),
           ),
         ],
