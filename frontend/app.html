@@ -1,0 +1,2204 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Splash Screen — SkinSync AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B5475F',
+        'on-primary': '#FFFFFF',
+        'coral-pink': '#F07890',
+        'coral-pink-dark': '#E05E78',
+        'on-coral-pink': '#2D2A32',
+        'secondary': '#E5F4F0',
+        'on-secondary': '#2D7A69',
+        'surface': '#FFF0F2',
+        'on-surface': '#2D2A32',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D2A32',
+        'on-surface-variant': '#6E6774',
+        'outline': '#F3DDE1',
+        'status-good': '#2E8B57',
+        'status-warn': '#D97706',
+        'status-alert': '#E11D48',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes dotPulse {
+      0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
+      40% { opacity: 1; transform: scale(1); }
+    }
+    .dot-1 { animation: dotPulse 1.4s infinite ease-in-out; }
+    .dot-2 { animation: dotPulse 1.4s 0.2s infinite ease-in-out; }
+    .dot-3 { animation: dotPulse 1.4s 0.4s infinite ease-in-out; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[430px] mx-auto bg-surface px-page-margin py-section flex flex-col items-center justify-between relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Decorative subtle pastel circles -->
+    <div class="w-48 h-48 rounded-full bg-secondary/70 absolute -top-12 -right-12 pointer-events-none" aria-hidden="true"></div>
+    <div class="w-36 h-36 rounded-full bg-coral-pink/15 absolute bottom-24 -left-12 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Top spacer -->
+    <div class="pt-gutter-xl flex items-center gap-gutter-xs text-coral-pink">
+      <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+    </div>
+
+    <!-- Center Brand & 3D Clay Visual -->
+    <section class="flex flex-col items-center text-center gap-gutter-lg z-10 w-full">
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <div class="inline-flex items-center gap-gutter-xs">
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-primary tracking-tight">SkinSync AI</h1>
+          <span class="material-symbols-outlined text-coral-pink text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Know Your Skin, Care Better</p>
+      </div>
+
+      <div class="w-64 h-64 rounded-full bg-surface-card p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.16)] flex items-center justify-center overflow-hidden">
+        <img src="logo-app.jpg" alt="Ilustrasi perawatan wajah dan produk skincare SkinSync AI" class="w-full h-full object-cover rounded-full">
+      </div>
+    </section>
+
+    <!-- Bottom Loading Indicator -->
+    <footer class="pb-gutter-md flex flex-col items-center gap-gutter-sm z-10">
+      <div class="flex items-center gap-gutter-xs" aria-hidden="true">
+        <span class="w-2 h-2 rounded-full bg-primary dot-1"></span>
+        <span class="w-2 h-2 rounded-full bg-coral-pink dot-2"></span>
+        <span class="w-2 h-2 rounded-full bg-primary dot-3"></span>
+      </div>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Loading...</p>
+    </footer>
+  </main>
+<script id="tailwind-config" data-stitch-original-src="1116531084b4ca3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B5475F',
+        'on-primary': '#FFFFFF',
+        'coral-pink': '#F07890',
+        'coral-pink-dark': '#E05E78',
+        'on-coral-pink': '#2D2A32',
+        'secondary': '#E5F4F0',
+        'on-secondary': '#2D7A69',
+        'surface': '#FFF0F2',
+        'on-surface': '#2D2A32',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D2A32',
+        'on-surface-variant': '#6E6774',
+        'outline': '#F3DDE1',
+        'status-good': '#2E8B57',
+        'status-warn': '#D97706',
+        'status-alert': '#E11D48',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[430px] mx-auto bg-surface px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-lg relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Subtle mint corner accent -->
+    <div class="w-40 h-40 rounded-full bg-secondary/80 absolute -top-12 -right-12 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="flex flex-col items-center text-center gap-gutter-xs pt-gutter-md z-10">
+      <div class="inline-flex items-center gap-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-primary">SkinSync AI</h1>
+        <span class="material-symbols-outlined text-coral-pink text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+      </div>
+      <p id="auth-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Masuk untuk mulai merawat kulitmu ♡</p>
+    </header>
+
+    <!-- Mode Switcher (Masuk | Daftar) -->
+    <section class="w-full flex flex-col gap-gutter-md z-10">
+      <div class="grid grid-cols-2 bg-surface-card p-gutter-xs rounded-full border border-outline shadow-[0_8px_24px_rgba(240,120,144,0.08)]" role="tablist" aria-label="Pilih mode autentikasi">
+        <button id="tab-login" type="button" role="tab" aria-selected="true" class="min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Masuk</span>
+        </button>
+        <button id="tab-register" type="button" role="tab" aria-selected="false" class="min-h-[44px] rounded-full bg-transparent text-on-surface-variant font-label text-label-lg transition-transform duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Daftar</span>
+        </button>
+      </div>
+
+      <!-- Auth Card -->
+      <form class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+        <!-- Username field (shown only on Register) -->
+        <label id="username-field" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs" hidden>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Username</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-gutter-md pointer-events-none" aria-hidden="true">person</span>
+            <input type="text" placeholder="bilqisnasywa" class="w-full min-h-[48px] pl-11 pr-gutter-md bg-surface text-on-surface placeholder:text-on-surface-variant border border-outline rounded-md font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Email -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Email</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-gutter-md pointer-events-none" aria-hidden="true">mail</span>
+            <input type="email" placeholder="bilqisnasywa@email.com" inputmode="email" class="w-full min-h-[48px] pl-11 pr-gutter-md bg-surface text-on-surface placeholder:text-on-surface-variant border border-outline rounded-md font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Password with Eye Toggle -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="w-full flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Password</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-gutter-md pointer-events-none" aria-hidden="true">lock</span>
+            <input id="password-input" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" class="w-full min-h-[48px] pl-11 pr-12 bg-surface text-on-surface placeholder:text-on-surface-variant border border-outline rounded-md font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <button id="toggle-password" type="button" aria-label="Tampilkan kata sandi" class="w-[44px] h-[44px] flex items-center justify-center absolute right-1 text-on-surface-variant hover:text-on-surface">
+              <span id="eye-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility_off</span>
+            </button>
+          </div>
+        </label>
+
+        <div id="login-extras" class="flex items-center justify-between">
+          <label class="inline-flex items-center gap-gutter-xs min-h-[44px] cursor-pointer">
+            <input type="checkbox" class="rounded-sm border-outline text-primary focus:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Ingat saya</span>
+          </label>
+          <a href="#lupa-password" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline min-h-[44px] inline-flex items-center">Lupa password?</a>
+        </div>
+
+        <!-- Primary Pill CTA -->
+        <button id="auth-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-[48px] px-gutter-xl bg-primary text-on-primary rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.22)] hover:bg-coral-pink-dark active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+          <span id="auth-submit-text" data-design-text-token="label-lg" class="font-label text-label-lg">Masuk</span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-gutter-md px-gutter-sm">
+        <div class="h-px flex-1 bg-outline"></div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">atau masuk dengan</span>
+        <div class="h-px flex-1 bg-outline"></div>
+      </div>
+
+      <!-- Social Login Buttons -->
+      <div class="flex items-center justify-center gap-gutter-md">
+        <button type="button" aria-label="Masuk dengan Google" class="w-14 h-14 rounded-full bg-surface-card border border-outline shadow-[0_8px_24px_rgba(240,120,144,0.1)] flex items-center justify-center hover:bg-secondary active:scale-[0.98] transition-transform duration-state-change">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.77 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.91 6.16-4.91z"></path>
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.71 2.88c2.17-2 3.71-4.94 3.71-8.7z"></path>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"></path>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.71-2.88c-.98.66-2.23 1.06-3.57 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path>
+          </svg>
+        </button>
+        <button type="button" aria-label="Masuk dengan Apple" class="w-14 h-14 rounded-full bg-surface-card border border-outline shadow-[0_8px_24px_rgba(240,120,144,0.1)] flex items-center justify-center text-on-surface hover:bg-secondary active:scale-[0.98] transition-transform duration-state-change">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <footer class="text-center pb-gutter-sm z-10">
+      <p id="auth-footer-text" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+        Belum punya akun? <button id="switch-to-register" type="button" class="text-primary font-semibold hover:underline">Daftar sekarang</button>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const usernameField = document.getElementById('username-field');
+      const loginExtras = document.getElementById('login-extras');
+      const submitText = document.getElementById('auth-submit-text');
+      const subtitle = document.getElementById('auth-subtitle');
+      const switchBtn = document.getElementById('switch-to-register');
+
+      function setMode(isRegister) {
+        tabLogin.setAttribute('aria-selected', String(!isRegister));
+        tabRegister.setAttribute('aria-selected', String(isRegister));
+        if (isRegister) {
+          tabRegister.className = 'min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change';
+          tabLogin.className = 'min-h-[44px] rounded-full bg-transparent text-on-surface-variant font-label text-label-lg transition-transform duration-state-change ease-state-change';
+          usernameField.hidden = false;
+          loginExtras.hidden = true;
+          submitText.textContent = 'Daftar Akun';
+          subtitle.textContent = 'Daftar untuk mulai perjalanan merawat kulitmu ♡';
+        } else {
+          tabLogin.className = 'min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change';
+          tabRegister.className = 'min-h-[44px] rounded-full bg-transparent text-on-surface-variant font-label text-label-lg transition-transform duration-state-change ease-state-change';
+          usernameField.hidden = true;
+          loginExtras.hidden = false;
+          submitText.textContent = 'Masuk';
+          subtitle.textContent = 'Masuk untuk mulai merawat kulitmu ♡';
+        }
+      }
+
+      tabLogin.addEventListener('click', function () { setMode(false); });
+      tabRegister.addEventListener('click', function () { setMode(true); });
+      switchBtn.addEventListener('click', function () { setMode(true); });
+
+      const pwdInput = document.getElementById('password-input');
+      const toggleBtn = document.getElementById('toggle-password');
+      const eyeIcon = document.getElementById('eye-icon');
+      toggleBtn.addEventListener('click', function () {
+        const isPwd = pwdInput.type === 'password';
+        pwdInput.type = isPwd ? 'text' : 'password';
+        eyeIcon.textContent = isPwd ? 'visibility' : 'visibility_off';
+      });
+    })();
+  </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1116531084b4ca3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B5475F',
+        'on-primary': '#FFFFFF',
+        'coral-pink': '#F07890',
+        'coral-pink-dark': '#E05E78',
+        'on-coral-pink': '#2D2A32',
+        'secondary': '#E5F4F0',
+        'on-secondary': '#2D7A69',
+        'surface': '#FFF0F2',
+        'on-surface': '#2D2A32',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D2A32',
+        'on-surface-variant': '#6E6774',
+        'outline': '#F3DDE1',
+        'status-good': '#2E8B57',
+        'status-warn': '#D97706',
+        'status-alert': '#E11D48',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[430px] mx-auto bg-surface px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar + Stepper -->
+    <div class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Kembali" class="inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-card text-on-surface-card rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.12)]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back_ios_new</span>
+        </button>
+        <div class="flex items-center gap-gutter-xs" aria-label="Langkah 2 dari 3">
+          <span class="w-2 h-2 rounded-full bg-outline"></span>
+          <span class="w-6 h-2 rounded-full bg-primary"></span>
+          <span class="w-2 h-2 rounded-full bg-outline"></span>
+        </div>
+        <div class="w-[44px]"></div>
+      </div>
+
+      <header class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">Identitas Kulit</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Isi data untuk rekomendasi yang tepat</p>
+      </header>
+    </div>
+
+    <!-- Form Sections -->
+    <section class="flex flex-col gap-gutter-lg">
+      <!-- Tipe Kulit -->
+      <div class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Tipe Kulit Kamu</h2>
+        <div class="flex flex-wrap gap-gutter-sm" data-chip-group="skin-type">
+          <button data-component-id="chip-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="chip-option inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-primary text-on-primary rounded-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Kering</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-option inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-surface text-on-surface border border-outline rounded-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Berminyak</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-option inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-surface text-on-surface border border-outline rounded-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Kombinasi</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-option inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-surface text-on-surface border border-outline rounded-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sensitif</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-option inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-surface text-on-surface border border-outline rounded-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Normal</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Hamil / Menyusui -->
+      <div class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Status Hamil / Menyusui</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm" data-chip-group="pregnant">
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-option inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-surface text-on-surface border border-outline rounded-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ya</span>
+          </button>
+          <button data-component-id="chip-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="chip-option inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-primary text-on-primary rounded-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Tidak</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pengeluaran Skincare per Bulan -->
+      <div class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Pengeluaran Skincare per Bulan</h2>
+        <div class="flex flex-wrap gap-gutter-sm" data-chip-group="budget">
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-option inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-surface text-on-surface border border-outline rounded-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">&lt; 100rb</span>
+          </button>
+          <button data-component-id="chip-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="chip-option inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-primary text-on-primary rounded-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">100rb - 300rb</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="chip-option inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-surface text-on-surface border border-outline rounded-full">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">&gt; 300rb</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Umur -->
+      <div class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex items-center justify-between gap-gutter-md">
+        <label for="age-input" data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Umur Kamu</label>
+        <div class="flex items-center gap-gutter-sm">
+          <input id="age-input" type="number" inputmode="numeric" value="22" min="12" max="90" class="w-24 min-h-[44px] px-gutter-md text-center bg-surface text-on-surface border border-outline rounded-md font-title text-title-md tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Tahun</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <footer class="pt-gutter-sm">
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl bg-primary text-on-primary rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.22)] hover:bg-coral-pink-dark active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Lanjutkan</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      document.querySelectorAll('[data-chip-group]').forEach(function (group) {
+        group.querySelectorAll('.chip-option').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            group.querySelectorAll('.chip-option').forEach(function (other) {
+              other.setAttribute('aria-pressed', 'false');
+              other.className = 'chip-option inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-surface text-on-surface border border-outline rounded-full';
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            btn.className = 'chip-option inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-primary text-on-primary rounded-full';
+          });
+        });
+      });
+    })();
+  </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1116531084b4ca3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B5475F',
+        'on-primary': '#FFFFFF',
+        'coral-pink': '#F07890',
+        'coral-pink-dark': '#E05E78',
+        'on-coral-pink': '#2D2A32',
+        'secondary': '#E5F4F0',
+        'on-secondary': '#2D7A69',
+        'surface': '#FFF0F2',
+        'on-surface': '#2D2A32',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D2A32',
+        'on-surface-variant': '#6E6774',
+        'outline': '#F3DDE1',
+        'status-good': '#2E8B57',
+        'status-warn': '#D97706',
+        'status-alert': '#E11D48',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto bg-surface pb-[84px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Brand & Notification -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+      <div class="inline-flex items-center gap-gutter-xs">
+        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">SkinSync AI</span>
+        <span class="material-symbols-outlined text-coral-pink text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+      </div>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-card text-on-surface-card rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.12)]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+        <span class="w-2.5 h-2.5 rounded-full bg-coral-pink absolute top-2.5 right-2.5 border-2 border-surface-card"></span>
+      </button>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+      <!-- Greeting Card -->
+      <section class="bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWQXw7j2xn6KuDsfUnpGEP0LYfB_tY_oWNP_ei5Tuc01Uciod8SfX0pjEc0JfUqLDPbLCthFNeXPPj8e6tHFfk2WS6nJDa50XIYpVQTzGNoMVqrvA-va0LKARynUksGhGlWb-OV9y2kpM8UVpDHdKI0bDcBk7nJqn1ldLV3wdbMI0YmeJdlFszRMSmLy2B1lJIzobPS8oyjukgn8Ok4NTovlR7omqJpKtYRgCiO4uaC73OAHpSdaeR" alt="Foto profil Bilqis" class="w-14 h-14 rounded-full object-cover shrink-0 border-2 border-outline" data-stitch-original-src="c9c55cc7c9dbf064===../../images/avatar_bilqis.jpg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Halo, Bilqis!</h1>
+            <span class="material-symbols-outlined text-coral-pink text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Siap merawat kulit hari ini?</p>
+        </div>
+      </section>
+
+      <!-- Main Scan CTA Banner -->
+      <a href="#scan" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-coral-pink text-on-coral-pink rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.25)] flex items-center justify-between gap-gutter-md hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-coral-pink">Scan Kulit Sekarang →</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-coral-pink">Dapatkan analisis wajah instan</p>
+        </div>
+        <div class="w-12 h-12 rounded-full bg-surface-card flex items-center justify-center shrink-0 shadow-[0_4px_12px_rgba(45,42,50,0.08)]">
+          <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">photo_camera</span>
+        </div>
+      </a>
+
+      <!-- 3 Horizontal Feature Cards -->
+      <section class="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <a href="#riwayat" class="h-full min-w-0 bg-surface-card rounded-lg p-gutter-sm shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col items-center text-center justify-center gap-gutter-sm hover:bg-secondary/40 active:scale-[0.98] transition-transform duration-state-change">
+          <span class="w-11 h-11 rounded-full bg-surface flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-card text-balance">Riwayat Analisis</span>
+        </a>
+
+        <a href="#rutinitas" class="h-full min-w-0 bg-surface-card rounded-lg p-gutter-sm shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col items-center text-center justify-center gap-gutter-sm hover:bg-secondary/40 active:scale-[0.98] transition-transform duration-state-change">
+          <span class="w-11 h-11 rounded-full bg-secondary flex items-center justify-center text-on-secondary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">checklist</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-card text-balance">Rutinitas Kulit</span>
+        </a>
+
+        <a href="#rekomendasi" class="h-full min-w-0 bg-surface-card rounded-lg p-gutter-sm shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col items-center text-center justify-center gap-gutter-sm hover:bg-secondary/40 active:scale-[0.98] transition-transform duration-state-change">
+          <span class="w-11 h-11 rounded-full bg-surface flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">science</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-card text-balance">Rekomendasi Kandungan</span>
+        </a>
+      </section>
+
+      <!-- Daily Tips Card -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tips Hari Ini</h2>
+            <span class="material-symbols-outlined text-coral-pink text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Harian</span>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex items-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-md bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">water_drop</span>
+          </span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card text-pretty">
+            Minum air putih yang cukup untuk kulit lembap &amp; glowing!
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] min-h-[68px] bg-surface-card rounded-t-xl shadow-[0_-4px_20px_rgba(45,42,50,0.06)] px-gutter-sm grid grid-cols-4 items-center z-50">
+      <a href="#beranda" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+      </a>
+      <a href="#routine" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Daily Routine</span>
+      </a>
+      <a href="#progress" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitoring</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Progress</span>
+      </a>
+      <a href="#profil" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profil</span>
+      </a>
+    </nav>
+  </div>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1116531084b4ca3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B5475F',
+        'on-primary': '#FFFFFF',
+        'coral-pink': '#F07890',
+        'coral-pink-dark': '#E05E78',
+        'on-coral-pink': '#2D2A32',
+        'secondary': '#E5F4F0',
+        'on-secondary': '#2D7A69',
+        'surface': '#FFF0F2',
+        'on-surface': '#2D2A32',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D2A32',
+        'on-surface-variant': '#6E6774',
+        'outline': '#F3DDE1',
+        'status-good': '#2E8B57',
+        'status-warn': '#D97706',
+        'status-alert': '#E11D48',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[430px] mx-auto bg-surface px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <div class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Kembali" class="inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-card text-on-surface-card rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.12)]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back_ios_new</span>
+        </button>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Panduan Scan</span>
+        <div class="w-[44px]"></div>
+      </div>
+
+      <header class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">Fitur Scan AI</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Panduan &amp; Peraturan Penggunaan Scan</p>
+      </header>
+    </div>
+
+    <!-- SKA Card -->
+    <section class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-outline">
+        <span class="w-10 h-10 rounded-full bg-surface text-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">face_retouching_natural</span>
+        </span>
+        <div>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Syarat &amp; Ketentuan Scan</h2>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Ikuti 4 langkah agar hasil akurat</p>
+        </div>
+      </div>
+
+      <ul class="flex flex-col gap-gutter-md">
+        <li class="flex items-start gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">wb_sunny</span>
+          </span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card pt-1">Gunakan pencahayaan yang terang &amp; alami</p>
+        </li>
+
+        <li class="flex items-start gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">face</span>
+          </span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card pt-1">Pastikan wajah bersih tanpa makeup / kacamata</p>
+        </li>
+
+        <li class="flex items-start gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">center_focus_strong</span>
+          </span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card pt-1">Posisikan wajah tepat di dalam area kotak kamera</p>
+        </li>
+
+        <li class="flex items-start gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+          </span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant pt-1">Hasil analisis bersifat informatif (bukan diagnosis medis)</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Bottom CTA -->
+    <footer class="pt-gutter-sm">
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl bg-primary text-on-primary rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.22)] hover:bg-coral-pink-dark active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Mulai Scan</span>
+      </button>
+    </footer>
+  </main>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1116531084b4ca3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B5475F',
+        'on-primary': '#FFFFFF',
+        'coral-pink': '#F07890',
+        'coral-pink-dark': '#E05E78',
+        'on-coral-pink': '#2D2A32',
+        'secondary': '#E5F4F0',
+        'on-secondary': '#2D7A69',
+        'surface': '#FFF0F2',
+        'on-surface': '#2D2A32',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D2A32',
+        'on-surface-variant': '#6E6774',
+        'outline': '#F3DDE1',
+        'status-good': '#2E8B57',
+        'status-warn': '#D97706',
+        'status-alert': '#E11D48',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-on-surface text-on-primary font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[430px] mx-auto relative overflow-hidden flex flex-col justify-between bg-on-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Full Camera Viewfinder -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4uAHNQyuYcSDjXHZgSwtgkF8FdKuD3sBuOMhUDlPPbZL6fSumEd5lM73h0rQyHe2cpF2Rlluv0K3cksh97VPaBelNCeVvJWLq8gAQz7kte2nMT8ViVKG7yZJ2W4v3aSHKlzOz12GAYgf1iWkBeX4CkAmbHlVNuMuAeM5FaOcOuPScpLuid-7UYzrXP7j5KFyv355Yekw1td_xXxDFACQFI_HwlJwe0LbHauH3LsuFepYHIA8S6e3pdNS4" alt="Tampilan kamera deteksi wajah" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="77032114c1088091===../../images/camera_face_scan.jpg">
+
+    <!-- Dark translucent vignette for contrast -->
+    <div class="absolute inset-0 bg-on-surface/35 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Top Controls -->
+    <header class="relative z-10 px-page-margin pt-gutter-lg flex items-center justify-between">
+      <button type="button" aria-label="Kembali" class="inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-card/90 text-on-surface-card rounded-full shadow-[0_8px_24px_rgba(45,42,50,0.2)]">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back_ios_new</span>
+      </button>
+
+      <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary px-gutter-md py-gutter-xs rounded-full bg-on-surface/60">Scan Kulit</span>
+
+      <button type="button" aria-label="Nyalakan flash" class="inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-card/90 text-on-surface-card rounded-full shadow-[0_8px_24px_rgba(45,42,50,0.2)]">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flash_on</span>
+      </button>
+    </header>
+
+    <!-- Center Face Detection Box Overlay -->
+    <section class="relative z-10 px-page-margin flex flex-col items-center justify-center gap-gutter-md my-auto">
+      <div class="w-64 h-80 relative flex items-center justify-center" aria-label="Area deteksi wajah">
+        <!-- Corner brackets -->
+        <span class="w-10 h-10 border-t-4 border-l-4 border-surface-card rounded-tl-xl absolute top-0 left-0"></span>
+        <span class="w-10 h-10 border-t-4 border-r-4 border-surface-card rounded-tr-xl absolute top-0 right-0"></span>
+        <span class="w-10 h-10 border-b-4 border-l-4 border-surface-card rounded-bl-xl absolute bottom-0 left-0"></span>
+        <span class="w-10 h-10 border-b-4 border-r-4 border-surface-card rounded-br-xl absolute bottom-0 right-0"></span>
+      </div>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary text-center bg-on-surface/65 px-gutter-md py-gutter-sm rounded-lg max-w-xs text-pretty">
+        Posisikan wajah Anda di dalam kotak — Pastikan pencahayaan cukup
+      </p>
+    </section>
+
+    <!-- Bottom Camera Controls -->
+    <footer class="relative z-10 px-page-margin pb-gutter-xl pt-gutter-md flex items-center justify-around bg-on-surface/50 rounded-t-xl">
+      <button type="button" aria-label="Pilih dari galeri" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-card/90 text-on-surface-card active:scale-[0.95] transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">photo_library</span>
+      </button>
+
+      <!-- Shutter Button -->
+      <button type="button" aria-label="Ambil foto scan wajah" class="w-20 h-20 rounded-full bg-surface-card p-1.5 shadow-[0_8px_24px_rgba(240,120,144,0.35)] flex items-center justify-center active:scale-[0.94] transition-transform duration-state-change">
+        <span class="w-full h-full rounded-full bg-coral-pink flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-coral-pink text-[28px]" aria-hidden="true">photo_camera</span>
+        </span>
+      </button>
+
+      <button type="button" aria-label="Balik kamera" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-card/90 text-on-surface-card active:scale-[0.95] transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">flip_camera_ios</span>
+      </button>
+    </footer>
+  </main>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1116531084b4ca3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B5475F',
+        'on-primary': '#FFFFFF',
+        'coral-pink': '#F07890',
+        'coral-pink-dark': '#E05E78',
+        'on-coral-pink': '#2D2A32',
+        'secondary': '#E5F4F0',
+        'on-secondary': '#2D7A69',
+        'surface': '#FFF0F2',
+        'on-surface': '#2D2A32',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D2A32',
+        'on-surface-variant': '#6E6774',
+        'outline': '#F3DDE1',
+        'status-good': '#2E8B57',
+        'status-warn': '#D97706',
+        'status-alert': '#E11D48',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[430px] mx-auto bg-surface px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Header -->
+    <header class="flex items-center justify-between">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Kembali" class="inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-card text-on-surface-card rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.12)]">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back_ios_new</span>
+      </button>
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Hasil Analisis</h1>
+      <div class="w-[44px]"></div>
+    </header>
+
+    <!-- Circular Progress + Badge -->
+    <section class="flex flex-col items-center gap-gutter-md">
+      <div class="relative w-44 h-44 flex items-center justify-center">
+        <svg class="w-44 h-44 -rotate-90" viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="80" r="66" fill="none" stroke="#F3DDE1" stroke-width="14"></circle>
+          <circle cx="80" cy="80" r="66" fill="none" stroke="#2D7A69" stroke-width="14" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="49.76"></circle>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tabular-nums">88%</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kesehatan Kulit</span>
+        </div>
+      </div>
+
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm text-center" data-design-text-token="label-sm">
+        Kulit Kering, Acne &amp; Chicken Skin
+      </span>
+    </section>
+
+    <!-- Friendly Description Card -->
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col gap-gutter-md">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card text-center text-pretty">
+        Kondisi kulitmu tergolong baik! Fokuskan perawatan pada hidrasi intensif dan eksfoliasi lembut untuk meredakan tekstur chicken skin serta jerawat ringan.
+      </p>
+
+      <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">water_drop</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Tipe Kulit</span>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-card">Kulit Kering</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] text-status-warn" aria-hidden="true">error</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Masalah Kulit</span>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-card">Acne &amp; Chicken Skin</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] text-on-secondary" aria-hidden="true">lightbulb</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Saran Utama</span>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-card">Hidrasi &amp; Barrier Care</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <footer>
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl bg-primary text-on-primary rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.22)] hover:bg-coral-pink-dark active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Rekomendasi Kandungan</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+  </main>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1116531084b4ca3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B5475F',
+        'on-primary': '#FFFFFF',
+        'coral-pink': '#F07890',
+        'coral-pink-dark': '#E05E78',
+        'on-coral-pink': '#2D2A32',
+        'secondary': '#E5F4F0',
+        'on-secondary': '#2D7A69',
+        'surface': '#FFF0F2',
+        'on-surface': '#2D2A32',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D2A32',
+        'on-surface-variant': '#6E6774',
+        'outline': '#F3DDE1',
+        'status-good': '#2E8B57',
+        'status-warn': '#D97706',
+        'status-alert': '#E11D48',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[430px] mx-auto bg-surface px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-md">
+      <!-- Header -->
+      <header class="flex items-center justify-between">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Kembali" class="inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-card text-on-surface-card rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.12)]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back_ios_new</span>
+        </button>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Rekomendasi Kandungan</h1>
+        <div class="w-[44px]"></div>
+      </header>
+
+      <!-- Tab Toggle: Kandungan | Perawatan -->
+      <div class="grid grid-cols-2 bg-surface-card p-gutter-xs rounded-full border border-outline shadow-[0_8px_24px_rgba(240,120,144,0.08)]" role="tablist" aria-label="Kategori rekomendasi">
+        <button id="tab-kandungan" type="button" role="tab" aria-selected="true" class="min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Kandungan</span>
+        </button>
+        <button id="tab-perawatan" type="button" role="tab" aria-selected="false" class="min-h-[44px] rounded-full bg-transparent text-on-surface-variant font-label text-label-lg">
+          <span data-design-text-token="label-lg">Perawatan</span>
+        </button>
+      </div>
+
+      <!-- Panel 1: Kandungan Aktif -->
+      <section id="panel-kandungan" class="flex flex-col gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnGnyP4pNTl--NNSf3ddHeh8qaNy_lboh3AX_TM2S2PgYINqIlfzK51vylKHFVWemWg3VzkjI6NDC8QRJzRmhrVps4eb1iBSBzJsQIYC9qwOvQJDXbrwlbN7qKQsndzjlp2cClOHiFg8HWobyKUeQYQOqofzjl9e-qnKRLPh2sC8vK4Fp6fCgVyYLpzBrRJ_wBnvpJkegEdooQHux962AYMQL5PjXlWg-ywDtpGXRRiZX2rrplLJmRJLa08g" alt="Botol serum Niacinamide" class="w-16 h-16 rounded-md object-cover shrink-0 bg-surface" data-stitch-original-src="1b0f5a307b08e743===../../images/serum_dropper_clay.jpg">
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Niacinamide</h2>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pagi &amp; Malam</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Meredakan kemerahan jerawat dan memperkuat skin barrier.</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnGnyP4pNTl--NNSf3ddHeh8qaNy_lboh3AX_TM2S2PgYINqIlfzK51vylKHFVWemWg3VzkjI6NDC8QRJzRmhrVps4eb1iBSBzJsQIYC9qwOvQJDXbrwlbN7qKQsndzjlp2cClOHiFg8HWobyKUeQYQOqofzjl9e-qnKRLPh2sC8vK4Fp6fCgVyYLpzBrRJ_wBnvpJkegEdooQHux962AYMQL5PjXlWg-ywDtpGXRRiZX2rrplLJmRJLa08g" alt="Botol serum Ceramide" class="w-16 h-16 rounded-md object-cover shrink-0 bg-surface" data-stitch-original-src="1b0f5a307b08e743===../../images/serum_dropper_clay.jpg">
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Ceramide</h2>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pagi &amp; Malam</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Mengunci kelembapan untuk kulit kering agar tetap kenyal.</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnGnyP4pNTl--NNSf3ddHeh8qaNy_lboh3AX_TM2S2PgYINqIlfzK51vylKHFVWemWg3VzkjI6NDC8QRJzRmhrVps4eb1iBSBzJsQIYC9qwOvQJDXbrwlbN7qKQsndzjlp2cClOHiFg8HWobyKUeQYQOqofzjl9e-qnKRLPh2sC8vK4Fp6fCgVyYLpzBrRJ_wBnvpJkegEdooQHux962AYMQL5PjXlWg-ywDtpGXRRiZX2rrplLJmRJLa08g" alt="Botol serum Salicylic Acid" class="w-16 h-16 rounded-md object-cover shrink-0 bg-surface" data-stitch-original-src="1b0f5a307b08e743===../../images/serum_dropper_clay.jpg">
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Salicylic Acid</h2>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface text-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Malam</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Membersihkan pori-pori tersumbat dan menghaluskan chicken skin.</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnGnyP4pNTl--NNSf3ddHeh8qaNy_lboh3AX_TM2S2PgYINqIlfzK51vylKHFVWemWg3VzkjI6NDC8QRJzRmhrVps4eb1iBSBzJsQIYC9qwOvQJDXbrwlbN7qKQsndzjlp2cClOHiFg8HWobyKUeQYQOqofzjl9e-qnKRLPh2sC8vK4Fp6fCgVyYLpzBrRJ_wBnvpJkegEdooQHux962AYMQL5PjXlWg-ywDtpGXRRiZX2rrplLJmRJLa08g" alt="Botol serum Hyaluronic Acid" class="w-16 h-16 rounded-md object-cover shrink-0 bg-surface" data-stitch-original-src="1b0f5a307b08e743===../../images/serum_dropper_clay.jpg">
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Hyaluronic Acid</h2>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pagi</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Menarik hidrasi ke lapisan kulit agar tampak lebih plumpy.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panel 2: Perawatan -->
+      <section id="panel-perawatan" class="flex flex-col gap-gutter-md" hidden>
+        <article class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Urutan Perawatan Disarankan</h2>
+          <ul class="flex flex-col gap-gutter-sm">
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-on-secondary text-[20px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Cuci muka dengan gentle cleanser pH seimbang</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-on-secondary text-[20px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Gunakan hydrating toner &amp; serum Niacinamide</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-on-secondary text-[20px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Kunci dengan moisturizer kaya Ceramide</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-on-secondary text-[20px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Lindungi kulit dengan sunscreen SPF 50 di pagi hari</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+    </div>
+
+    <!-- Bottom CTA -->
+    <footer class="pt-gutter-sm">
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-gutter-xl bg-primary text-on-primary rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.22)] hover:bg-coral-pink-dark active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Kembali ke Beranda</span>
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const tabKandungan = document.getElementById('tab-kandungan');
+      const tabPerawatan = document.getElementById('tab-perawatan');
+      const panelKandungan = document.getElementById('panel-kandungan');
+      const panelPerawatan = document.getElementById('panel-perawatan');
+
+      function setTab(isPerawatan) {
+        tabKandungan.setAttribute('aria-selected', String(!isPerawatan));
+        tabPerawatan.setAttribute('aria-selected', String(isPerawatan));
+        panelKandungan.hidden = isPerawatan;
+        panelPerawatan.hidden = !isPerawatan;
+        if (isPerawatan) {
+          tabPerawatan.className = 'min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-lg';
+          tabKandungan.className = 'min-h-[44px] rounded-full bg-transparent text-on-surface-variant font-label text-label-lg';
+        } else {
+          tabKandungan.className = 'min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-lg';
+          tabPerawatan.className = 'min-h-[44px] rounded-full bg-transparent text-on-surface-variant font-label text-label-lg';
+        }
+      }
+
+      tabKandungan.addEventListener('click', function () { setTab(false); });
+      tabPerawatan.addEventListener('click', function () { setTab(true); });
+    })();
+  </script>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1116531084b4ca3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B5475F',
+        'on-primary': '#FFFFFF',
+        'coral-pink': '#F07890',
+        'coral-pink-dark': '#E05E78',
+        'on-coral-pink': '#2D2A32',
+        'secondary': '#E5F4F0',
+        'on-secondary': '#2D7A69',
+        'surface': '#FFF0F2',
+        'on-surface': '#2D2A32',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D2A32',
+        'on-surface-variant': '#6E6774',
+        'outline': '#F3DDE1',
+        'status-good': '#2E8B57',
+        'status-warn': '#D97706',
+        'status-alert': '#E11D48',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto bg-surface pb-[84px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Brand & Notification -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+      <div class="inline-flex items-center gap-gutter-xs">
+        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">SkinSync AI</span>
+        <span class="material-symbols-outlined text-coral-pink text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+      </div>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-card text-on-surface-card rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.12)]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+      </button>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+      <!-- Page Title + Progress Bar Card -->
+      <section class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface-card">Daily Routine</h1>
+          <span id="routine-badge" class="px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">67% Selesai hari ini</span>
+        </div>
+
+        <div class="w-full h-3 rounded-full bg-surface overflow-hidden">
+          <div id="routine-bar" class="h-full bg-coral-pink rounded-full transition-all duration-surface-enter" style="width: 67%;"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Checklist -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Daftar rutinitas harian">
+        <label class="routine-item bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.08)] flex items-center gap-gutter-md min-h-[56px] cursor-pointer">
+          <input type="checkbox" checked class="routine-check w-6 h-6 rounded-sm border-outline text-primary focus:ring-primary">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Cuci muka dengan gentle cleanser</span>
+        </label>
+
+        <label class="routine-item bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.08)] flex items-center gap-gutter-md min-h-[56px] cursor-pointer">
+          <input type="checkbox" checked class="routine-check w-6 h-6 rounded-sm border-outline text-primary focus:ring-primary">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Gunakan pelembap / moisturizer</span>
+        </label>
+
+        <label class="routine-item bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.08)] flex items-center gap-gutter-md min-h-[56px] cursor-pointer">
+          <input type="checkbox" checked class="routine-check w-6 h-6 rounded-sm border-outline text-primary focus:ring-primary">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Gunakan sunscreen</span>
+        </label>
+
+        <label class="routine-item bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.08)] flex items-center gap-gutter-md min-h-[56px] cursor-pointer">
+          <input type="checkbox" class="routine-check w-6 h-6 rounded-sm border-outline text-primary focus:ring-primary">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Tidur lebih awal (sebelum 22.00)</span>
+        </label>
+
+        <label class="routine-item bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.08)] flex items-center gap-gutter-md min-h-[56px] cursor-pointer">
+          <input type="checkbox" class="routine-check w-6 h-6 rounded-sm border-outline text-primary focus:ring-primary">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Minum air putih minimal 2L</span>
+        </label>
+
+        <label class="routine-item bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.08)] flex items-center gap-gutter-md min-h-[56px] cursor-pointer">
+          <input type="checkbox" checked class="routine-check w-6 h-6 rounded-sm border-outline text-primary focus:ring-primary">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Makan real food &amp; sayuran</span>
+        </label>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar (Identical Shell) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] min-h-[68px] bg-surface-card rounded-t-xl shadow-[0_-4px_20px_rgba(45,42,50,0.06)] px-gutter-sm grid grid-cols-4 items-center z-50">
+      <a href="#beranda" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+      </a>
+      <a href="#routine" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Daily Routine</span>
+      </a>
+      <a href="#progress" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitoring</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Progress</span>
+      </a>
+      <a href="#profil" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const checks = document.querySelectorAll('.routine-check');
+      const badge = document.getElementById('routine-badge');
+      const bar = document.getElementById('routine-bar');
+
+      function updateProgress() {
+        const total = checks.length;
+        const done = Array.from(checks).filter(function (c) { return c.checked; }).length;
+        const pct = Math.round((done / total) * 100);
+        badge.textContent = pct + '% Selesai hari ini';
+        bar.style.width = pct + '%';
+      }
+
+      checks.forEach(function (chk) {
+        chk.addEventListener('change', updateProgress);
+      });
+    })();
+  </script>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1116531084b4ca3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B5475F',
+        'on-primary': '#FFFFFF',
+        'coral-pink': '#F07890',
+        'coral-pink-dark': '#E05E78',
+        'on-coral-pink': '#2D2A32',
+        'secondary': '#E5F4F0',
+        'on-secondary': '#2D7A69',
+        'surface': '#FFF0F2',
+        'on-surface': '#2D2A32',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D2A32',
+        'on-surface-variant': '#6E6774',
+        'outline': '#F3DDE1',
+        'status-good': '#2E8B57',
+        'status-warn': '#D97706',
+        'status-alert': '#E11D48',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto bg-surface pb-[84px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Brand & Notification -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+      <div class="inline-flex items-center gap-gutter-xs">
+        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">SkinSync AI</span>
+        <span class="material-symbols-outlined text-coral-pink text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+      </div>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-card text-on-surface-card rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.12)]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+      </button>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">Progress Kulit</h1>
+
+      <!-- Trend Line Chart Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Tren Kesehatan Kulit</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">3 minggu terakhir</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Membaik (+6%)</span>
+        </div>
+
+        <!-- Inline SVG Trend Line -->
+        <div class="w-full pt-gutter-xs">
+          <svg class="w-full h-36" viewBox="0 0 320 120" aria-label="Grafik tren skor kesehatan kulit dari 82% ke 85% lalu 88%">
+            <line x1="24" y1="90" x2="296" y2="90" stroke="#F3DDE1" stroke-width="1" stroke-dasharray="4 4"></line>
+            <line x1="24" y1="55" x2="296" y2="55" stroke="#F3DDE1" stroke-width="1" stroke-dasharray="4 4"></line>
+            <line x1="24" y1="20" x2="296" y2="20" stroke="#F3DDE1" stroke-width="1" stroke-dasharray="4 4"></line>
+            <polyline fill="none" stroke="#F07890" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="40,86 160,56 280,26"></polyline>
+            <circle cx="40" cy="86" r="6" fill="#FFFFFF" stroke="#B94B63" stroke-width="3"></circle>
+            <circle cx="160" cy="56" r="6" fill="#FFFFFF" stroke="#B94B63" stroke-width="3"></circle>
+            <circle cx="280" cy="26" r="7" fill="#2D7A69" stroke="#FFFFFF" stroke-width="3"></circle>
+            <text x="40" y="110" text-anchor="middle" fill="#746D7A" font-size="11" font-family="Plus Jakarta Sans, sans-serif">2 Des (82%)</text>
+            <text x="160" y="110" text-anchor="middle" fill="#746D7A" font-size="11" font-family="Plus Jakarta Sans, sans-serif">9 Des (85%)</text>
+            <text x="275" y="110" text-anchor="middle" fill="#2D2A32" font-weight="700" font-size="11" font-family="Plus Jakarta Sans, sans-serif">16 Des (88%)</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Before vs After Card -->
+      <section class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Sebelum vs Sesudah</h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+6%</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="bg-surface rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sebelum (2 Des)</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">82%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kering &amp; Kemerahan</span>
+          </div>
+          <div class="bg-secondary rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary">Sesudah (16 Des)</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-secondary tabular-nums">88%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary">Lebih Lembap</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dated Analysis History -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Riwayat Analisis</h2>
+
+        <article class="bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.08)] flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWQXw7j2xn6KuDsfUnpGEP0LYfB_tY_oWNP_ei5Tuc01Uciod8SfX0pjEc0JfUqLDPbLCthFNeXPPj8e6tHFfk2WS6nJDa50XIYpVQTzGNoMVqrvA-va0LKARynUksGhGlWb-OV9y2kpM8UVpDHdKI0bDcBk7nJqn1ldLV3wdbMI0YmeJdlFszRMSmLy2B1lJIzobPS8oyjukgn8Ok4NTovlR7omqJpKtYRgCiO4uaC73OAHpSdaeR" alt="Scan 16 Des 2026" class="w-12 h-12 rounded-full object-cover shrink-0" data-stitch-original-src="c9c55cc7c9dbf064===../../images/avatar_bilqis.jpg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 Des 2026</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Kulit Kering &amp; Acne</span>
+            </div>
+          </div>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-secondary tabular-nums">88%</span>
+        </article>
+
+        <article class="bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.08)] flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWQXw7j2xn6KuDsfUnpGEP0LYfB_tY_oWNP_ei5Tuc01Uciod8SfX0pjEc0JfUqLDPbLCthFNeXPPj8e6tHFfk2WS6nJDa50XIYpVQTzGNoMVqrvA-va0LKARynUksGhGlWb-OV9y2kpM8UVpDHdKI0bDcBk7nJqn1ldLV3wdbMI0YmeJdlFszRMSmLy2B1lJIzobPS8oyjukgn8Ok4NTovlR7omqJpKtYRgCiO4uaC73OAHpSdaeR" alt="Scan 9 Des 2026" class="w-12 h-12 rounded-full object-cover shrink-0" data-stitch-original-src="c9c55cc7c9dbf064===../../images/avatar_bilqis.jpg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">9 Des 2026</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Kulit Kering</span>
+            </div>
+          </div>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-secondary tabular-nums">85%</span>
+        </article>
+
+        <article class="bg-surface-card rounded-lg p-gutter-md shadow-[0_8px_24px_rgba(240,120,144,0.08)] flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWQXw7j2xn6KuDsfUnpGEP0LYfB_tY_oWNP_ei5Tuc01Uciod8SfX0pjEc0JfUqLDPbLCthFNeXPPj8e6tHFfk2WS6nJDa50XIYpVQTzGNoMVqrvA-va0LKARynUksGhGlWb-OV9y2kpM8UVpDHdKI0bDcBk7nJqn1ldLV3wdbMI0YmeJdlFszRMSmLy2B1lJIzobPS8oyjukgn8Ok4NTovlR7omqJpKtYRgCiO4uaC73OAHpSdaeR" alt="Scan 2 Des 2026" class="w-12 h-12 rounded-full object-cover shrink-0" data-stitch-original-src="c9c55cc7c9dbf064===../../images/avatar_bilqis.jpg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">2 Des 2026</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Kulit Sensitif</span>
+            </div>
+          </div>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-secondary tabular-nums">82%</span>
+        </article>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar (Identical Shell) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] min-h-[68px] bg-surface-card rounded-t-xl shadow-[0_-4px_20px_rgba(45,42,50,0.06)] px-gutter-sm grid grid-cols-4 items-center z-50">
+      <a href="#beranda" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+      </a>
+      <a href="#routine" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Daily Routine</span>
+      </a>
+      <a href="#progress" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monitoring</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Progress</span>
+      </a>
+      <a href="#profil" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profil</span>
+      </a>
+    </nav>
+  </div>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1116531084b4ca3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B5475F',
+        'on-primary': '#FFFFFF',
+        'coral-pink': '#F07890',
+        'coral-pink-dark': '#E05E78',
+        'on-coral-pink': '#2D2A32',
+        'secondary': '#E5F4F0',
+        'on-secondary': '#2D7A69',
+        'surface': '#FFF0F2',
+        'on-surface': '#2D2A32',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D2A32',
+        'on-surface-variant': '#6E6774',
+        'outline': '#F3DDE1',
+        'status-good': '#2E8B57',
+        'status-warn': '#D97706',
+        'status-alert': '#E11D48',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto bg-surface pb-[84px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Brand & Notification -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+      <div class="inline-flex items-center gap-gutter-xs">
+        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">SkinSync AI</span>
+        <span class="material-symbols-outlined text-coral-pink text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+      </div>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-card text-on-surface-card rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.12)]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+      </button>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">Profil Pengguna</h1>
+
+      <!-- Identity Block -->
+      <section class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col items-center text-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWQXw7j2xn6KuDsfUnpGEP0LYfB_tY_oWNP_ei5Tuc01Uciod8SfX0pjEc0JfUqLDPbLCthFNeXPPj8e6tHFfk2WS6nJDa50XIYpVQTzGNoMVqrvA-va0LKARynUksGhGlWb-OV9y2kpM8UVpDHdKI0bDcBk7nJqn1ldLV3wdbMI0YmeJdlFszRMSmLy2B1lJIzobPS8oyjukgn8Ok4NTovlR7omqJpKtYRgCiO4uaC73OAHpSdaeR" alt="Avatar Bilqis Nasywa" class="w-24 h-24 rounded-full object-cover border-4 border-surface shadow-[0_4px_16px_rgba(240,120,144,0.2)]" data-stitch-original-src="c9c55cc7c9dbf064===../../images/avatar_bilqis.jpg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface-card">Bilqis Nasywa</h2>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary">@bilqisnasywa</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">bilqisnasywa@email.com</p>
+        </div>
+      </section>
+
+      <!-- Settings Menu List -->
+      <section class="bg-surface-card rounded-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] divide-y divide-outline overflow-hidden">
+        <a href="#pengaturan-akun" class="min-h-[56px] px-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface/60">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Pengaturan Akun</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <div class="min-h-[56px] px-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">notifications_active</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Notifikasi</span>
+          </div>
+          <button id="notif-toggle" type="button" role="switch" aria-checked="true" aria-label="Aktifkan notifikasi" class="w-12 h-7 rounded-full bg-primary p-1 flex items-center justify-end transition-colors duration-state-change">
+            <span class="w-5 h-5 rounded-full bg-surface-card shadow"></span>
+          </button>
+        </div>
+
+        <a href="#bahasa" class="min-h-[56px] px-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface/60">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">language</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Bahasa</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Bahasa Indonesia</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+          </div>
+        </a>
+
+        <a href="#tentang" class="min-h-[56px] px-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface/60">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">info</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Tentang SkinSync AI</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#faq" class="min-h-[56px] px-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface/60">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">help</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Bantuan &amp; FAQ</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Isolated Logout Action -->
+      <button type="button" class="w-full min-h-[48px] bg-surface-card rounded-full border border-outline shadow-[0_8px_24px_rgba(240,120,144,0.08)] flex items-center justify-center gap-gutter-sm text-status-alert hover:bg-surface active:scale-[0.98] transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Keluar Akun</span>
+      </button>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar (Identical Shell) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] min-h-[68px] bg-surface-card rounded-t-xl shadow-[0_-4px_20px_rgba(45,42,50,0.06)] px-gutter-sm grid grid-cols-4 items-center z-50">
+      <a href="#beranda" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+      </a>
+      <a href="#routine" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Daily Routine</span>
+      </a>
+      <a href="#progress" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitoring</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Progress</span>
+      </a>
+      <a href="#profil" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('notif-toggle');
+      toggle.addEventListener('click', function () {
+        const checked = toggle.getAttribute('aria-checked') === 'true';
+        const next = !checked;
+        toggle.setAttribute('aria-checked', String(next));
+        if (next) {
+          toggle.className = 'w-12 h-7 rounded-full bg-primary p-1 flex items-center justify-end transition-colors duration-state-change';
+        } else {
+          toggle.className = 'w-12 h-7 rounded-full bg-outline p-1 flex items-center justify-start transition-colors duration-state-change';
+        }
+      });
+    })();
+  </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1116531084b4ca3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B5475F',
+        'on-primary': '#FFFFFF',
+        'coral-pink': '#F07890',
+        'coral-pink-dark': '#E05E78',
+        'on-coral-pink': '#2D2A32',
+        'secondary': '#E5F4F0',
+        'on-secondary': '#2D7A69',
+        'surface': '#FFF0F2',
+        'on-surface': '#2D2A32',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D2A32',
+        'on-surface-variant': '#6E6774',
+        'outline': '#F3DDE1',
+        'status-good': '#2E8B57',
+        'status-warn': '#D97706',
+        'status-alert': '#E11D48',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[430px] mx-auto bg-surface px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Header -->
+      <header class="flex items-center justify-between">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Kembali" class="inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-card text-on-surface-card rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.12)]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back_ios_new</span>
+        </button>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Bantuan &amp; Tentang</h1>
+        <div class="w-[44px]"></div>
+      </header>
+
+      <!-- About SkinSync AI Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-surface text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          </span>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">SkinSync AI</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Versi 1.0.0</p>
+          </div>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Platform beauty-tech untuk deteksi kondisi kulit wajah berbasis AI, rekomendasi kandungan skincare personal, dan pelacakan rutinitas harian.
+        </p>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pertanyaan Umum (FAQ)</h2>
+
+        <div class="bg-surface-card rounded-lg shadow-[0_8px_24px_rgba(240,120,144,0.12)] divide-y divide-outline overflow-hidden">
+          <div class="faq-item">
+            <button type="button" aria-expanded="true" class="faq-trigger w-full min-h-[52px] px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm text-left">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-card">Apakah hasil Scan AI merupakan diagnosis medis?</span>
+              <span class="material-symbols-outlined text-primary text-[20px] faq-icon" aria-hidden="true">expand_less</span>
+            </button>
+            <div class="faq-panel px-gutter-lg pb-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Tidak. Hasil analisis SkinSync AI bersifat informatif untuk membantu memilih perawatan harian, bukan pengganti konsultasi dokter kulit.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full min-h-[52px] px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm text-left">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-card">Kapan waktu terbaik melakukan Scan Kulit?</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-[20px] faq-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel px-gutter-lg pb-gutter-md" hidden>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Lakukan scan di pagi atau siang hari dengan cahaya alami yang cukup, dalam kondisi wajah bersih tanpa makeup atau kacamata.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full min-h-[52px] px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm text-left">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-card">Bagaimana cara mengubah tipe kulit saya?</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-[20px] faq-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel px-gutter-lg pb-gutter-md" hidden>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Kamu dapat memperbarui tipe kulit dan preferensi kapan saja melalui menu Profil lalu pilih Pengaturan Akun.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Action Buttons -->
+    <footer class="flex flex-col gap-gutter-sm pt-gutter-sm">
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl bg-primary text-on-primary rounded-full shadow-[0_8px_24px_rgba(240,120,144,0.22)] hover:bg-coral-pink-dark active:scale-[0.98] transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Hubungi Bantuan</span>
+      </button>
+
+      <button type="button" class="w-full min-h-[48px] bg-surface-card rounded-full border border-outline flex items-center justify-center gap-gutter-sm text-status-alert hover:bg-surface active:scale-[0.98] transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Keluar Akun</span>
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.faq-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = btn.closest('.faq-item');
+          const panel = item.querySelector('.faq-panel');
+          const icon = btn.querySelector('.faq-icon');
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          panel.hidden = expanded;
+          icon.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>
