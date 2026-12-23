@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Kulit — SkinSync AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/progress.css">
+</head>
+<body>
+  <div class="progress-screen">
+    <!-- Top Brand & Notification -->
+    <header class="progress-header">
+      <div class="brand-title-row">
+        <span class="brand-title">SkinSync AI</span>
+        <span class="material-symbols-outlined icon-filled brand-sparkle" aria-hidden="true">auto_awesome</span>
+      </div>
+      <button id="btn-notif" type="button" aria-label="Notifikasi" class="btn-icon">
+        <span class="material-symbols-outlined btn-icon__symbol" aria-hidden="true">notifications</span>
+      </button>
+    </header>
+
+    <main class="progress-main">
+      <h1 class="page-title">Progress Kulit</h1>
+
+      <!-- Empty State (ditampilkan oleh JS jika belum ada riwayat scan) -->
+      <section id="progress-empty" class="empty-card" hidden>
+        <span class="empty-card__icon-wrap" aria-hidden="true">
+          <span class="material-symbols-outlined empty-card__icon">monitoring</span>
+        </span>
+        <h2 class="empty-card__title">Belum Ada Riwayat Scan</h2>
+        <p class="empty-card__text">
+          Lakukan pemindaian wajah pertamamu untuk mulai memantau perkembangan skor kesehatan kulit.
+        </p>
+        <a href="scan.html" class="btn-primary">
+          <span class="btn-primary__label">Mulai Scan Pertama</span>
+          <span class="material-symbols-outlined btn-primary__icon" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- Konten Progress (Grafik, Perbandingan, & Riwayat) -->
+      <div id="progress-content" class="progress-content">
+        <!-- Trend Line Chart Card -->
+        <section class="surface-card" aria-label="Grafik tren kesehatan kulit">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Tren Kesehatan Kulit</h2>
+              <p id="trend-subtitle" class="card-subtitle">3 scan terakhir</p>
+            </div>
+            <span id="trend-badge" class="status-badge">Membaik (+6%)</span>
+          </div>
+
+          <div class="chart-wrap">
+            <svg
+              id="trend-chart"
+              class="trend-svg"
+              viewBox="0 0 320 124"
+              role="img"
+              aria-label="Grafik tren skor kesehatan kulit dari 82% ke 85% lalu 88%"
+            >
+              <line x1="24" y1="88" x2="296" y2="88" class="chart-grid"></line>
+              <line x1="24" y1="54" x2="296" y2="54" class="chart-grid"></line>
+              <line x1="24" y1="20" x2="296" y2="20" class="chart-grid"></line>
+              <polyline class="chart-line" points="44,86 160,54 276,22"></polyline>
+              <circle cx="44" cy="86" r="6" class="chart-point"></circle>
+              <circle cx="160" cy="54" r="6" class="chart-point"></circle>
+              <circle cx="276" cy="22" r="7" class="chart-point chart-point--latest"></circle>
+              <text x="44" y="112" text-anchor="middle" class="chart-label">2 Des (82%)</text>
+              <text x="160" y="112" text-anchor="middle" class="chart-label">9 Des (85%)</text>
+              <text x="276" y="112" text-anchor="middle" class="chart-label chart-label--latest">16 Des (88%)</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Before vs After Card -->
+        <section id="compare-card" class="surface-card" aria-label="Perbandingan sebelum dan sesudah">
+          <div class="card-head">
+            <h2 class="card-title">Sebelum vs Sesudah</h2>
+            <span id="compare-delta-badge" class="status-badge">+6%</span>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-box compare-box--before">
+              <span id="before-date" class="compare-box__label">Sebelum (2 Des)</span>
+              <span id="before-score" class="compare-box__score">82%</span>
+              <span id="before-note" class="compare-box__note">Kulit Sensitif</span>
+            </div>
+            <div id="after-box" class="compare-box compare-box--after">
+              <span id="after-date" class="compare-box__label">Sesudah (16 Des)</span>
+              <span id="after-score" class="compare-box__score">88%</span>
+              <span id="after-note" class="compare-box__note">Kulit Kering &amp; Acne</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dated Analysis History -->
+        <section class="history-section" aria-label="Riwayat analisis kulit">
+          <div class="history-header">
+            <h2 class="section-title">Riwayat Analisis</h2>
+            <span class="section-hint">Ketuk untuk detail</span>
+          </div>
+
+          <div id="history-list" class="history-list">
+            <button type="button" class="history-item" data-history-index="0">
+              <div class="history-item__left">
+                <span class="history-avatar" aria-hidden="true">
+                  <span class="material-symbols-outlined history-avatar__icon">face_retouching_natural</span>
+                </span>
+                <div class="history-item__meta">
+                  <span class="history-item__date">16 Des 2026</span>
+                  <span class="history-item__condition">Kulit Kering &amp; Acne</span>
+                </div>
+              </div>
+              <div class="history-item__right">
+                <span class="history-item__score">88%</span>
+                <span class="material-symbols-outlined history-item__chevron" aria-hidden="true">chevron_right</span>
+              </div>
+            </button>
+
+            <button type="button" class="history-item" data-history-index="1">
+              <div class="history-item__left">
+                <span class="history-avatar" aria-hidden="true">
+                  <span class="material-symbols-outlined history-avatar__icon">face_retouching_natural</span>
+                </span>
+                <div class="history-item__meta">
+                  <span class="history-item__date">9 Des 2026</span>
+                  <span class="history-item__condition">Kulit Kering</span>
+                </div>
+              </div>
+              <div class="history-item__right">
+                <span class="history-item__score">85%</span>
+                <span class="material-symbols-outlined history-item__chevron" aria-hidden="true">chevron_right</span>
+              </div>
+            </button>
+
+            <button type="button" class="history-item" data-history-index="2">
+              <div class="history-item__left">
+                <span class="history-avatar" aria-hidden="true">
+                  <span class="material-symbols-outlined history-avatar__icon">face_retouching_natural</span>
+                </span>
+                <div class="history-item__meta">
+                  <span class="history-item__date">2 Des 2026</span>
+                  <span class="history-item__condition">Kulit Sensitif</span>
+                </div>
+              </div>
+              <div class="history-item__right">
+                <span class="history-item__score">82%</span>
+                <span class="material-symbols-outlined history-item__chevron" aria-hidden="true">chevron_right</span>
+              </div>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <nav aria-label="Navigasi utama" class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="material-symbols-outlined nav-item__icon" aria-hidden="true">home</span>
+        <span class="nav-item__label">Beranda</span>
+      </a>
+      <a href="routine.html" class="nav-item">
+        <span class="material-symbols-outlined nav-item__icon" aria-hidden="true">check_circle</span>
+        <span class="nav-item__label">Daily Routine</span>
+      </a>
+      <a href="progress.html" aria-current="page" class="nav-item is-active">
+        <span class="material-symbols-outlined icon-filled nav-item__icon" aria-hidden="true">monitoring</span>
+        <span class="nav-item__label">Progress</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <span class="material-symbols-outlined nav-item__icon" aria-hidden="true">person</span>
+        <span class="nav-item__label">Profil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../js/progress.js"></script>
+</body>
+</html>

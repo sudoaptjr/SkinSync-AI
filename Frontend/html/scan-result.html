@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Analisis — SkinSync AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/scan-result.css">
+</head>
+<body>
+  <main class="result-screen">
+    <!-- Header -->
+    <header class="result-header">
+      <a href="scan-camera.html" aria-label="Kembali ke kamera" class="btn-icon">
+        <span class="material-symbols-outlined btn-icon__symbol" aria-hidden="true">arrow_back_ios_new</span>
+      </a>
+      <h1 class="result-title">Hasil Analisis</h1>
+      <div class="header-spacer" aria-hidden="true"></div>
+    </header>
+
+    <!-- Circular Progress + Badge -->
+    <section class="score-section">
+      <div
+        id="progress-wrapper"
+        class="progress-wrap"
+        role="progressbar"
+        aria-label="Skor kesehatan kulit"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="88"
+      >
+        <svg class="progress-ring" viewBox="0 0 160 160" aria-hidden="true">
+          <circle
+            class="progress-ring__track"
+            cx="80"
+            cy="80"
+            r="66"
+          ></circle>
+          <circle
+            id="score-ring"
+            class="progress-ring__bar"
+            cx="80"
+            cy="80"
+            r="66"
+            stroke-dasharray="414.69"
+            stroke-dashoffset="49.76"
+          ></circle>
+        </svg>
+        <div class="progress-label">
+          <span id="score-value" class="progress-label__value">88%</span>
+          <span class="progress-label__caption">Kesehatan Kulit</span>
+        </div>
+      </div>
+
+      <span id="result-badge" class="status-badge">
+        Kulit Kering, Acne &amp; Chicken Skin
+      </span>
+    </section>
+
+    <!-- Friendly Description Card -->
+    <section class="result-card" aria-label="Ringkasan hasil analisis">
+      <p id="result-summary" class="result-summary">
+        Kondisi kulitmu tergolong baik! Fokuskan perawatan pada hidrasi intensif dan eksfoliasi lembut untuk meredakan tekstur chicken skin serta jerawat ringan.
+      </p>
+
+      <div class="detail-list">
+        <div class="detail-row">
+          <div class="detail-row__label">
+            <span class="material-symbols-outlined detail-row__icon detail-row__icon--primary" aria-hidden="true">water_drop</span>
+            <span>Tipe Kulit</span>
+          </div>
+          <span id="result-skin-type" class="detail-row__value">Kulit Kering</span>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-row__label">
+            <span class="material-symbols-outlined detail-row__icon detail-row__icon--warn" aria-hidden="true">error</span>
+            <span>Masalah Kulit</span>
+          </div>
+          <span id="result-issues" class="detail-row__value">Acne &amp; Chicken Skin</span>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-row__label">
+            <span class="material-symbols-outlined detail-row__icon detail-row__icon--mint" aria-hidden="true">lightbulb</span>
+            <span>Saran Utama</span>
+          </div>
+          <span id="result-advice" class="detail-row__value">Hidrasi &amp; Barrier Care</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <footer class="result-footer">
+      <a href="recommendations.html" class="btn-primary">
+        <span class="btn-primary__label">Lihat Rekomendasi Kandungan</span>
+        <span class="material-symbols-outlined btn-primary__icon" aria-hidden="true">arrow_forward</span>
+      </a>
+      <p class="disclaimer-note">
+        Hasil bersifat edukatif dan bukan diagnosis medis.
+      </p>
+    </footer>
+  </main>
+
+  <script src="../js/scan-result.js"></script>
+</body>
+</html>

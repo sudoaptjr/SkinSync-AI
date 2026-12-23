@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitur Scan AI — SkinSync AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/scan-intro.css">
+</head>
+<body>
+  <main class="scan-intro-screen">
+    <!-- Top Header -->
+    <div class="scan-intro-top">
+      <div class="top-bar">
+        <a href="index.html" aria-label="Kembali" class="btn-icon">
+          <span class="material-symbols-outlined btn-icon__symbol" aria-hidden="true">arrow_back_ios_new</span>
+        </a>
+        <span class="top-badge">Panduan Scan</span>
+        <div class="top-bar__spacer"></div>
+      </div>
+
+      <header class="scan-intro-header">
+        <h1 class="scan-intro-title">Fitur Scan AI</h1>
+        <p class="scan-intro-subtitle">Panduan &amp; Peraturan Penggunaan Scan</p>
+      </header>
+    </div>
+
+    <!-- SKA Card -->
+    <section class="ska-card">
+      <div class="ska-card__header">
+        <span class="ska-card__header-icon">
+          <span class="material-symbols-outlined ska-icon-md" aria-hidden="true">face_retouching_natural</span>
+        </span>
+        <div>
+          <h2 class="ska-card__title">Syarat &amp; Ketentuan Scan</h2>
+          <p class="ska-card__subtitle">Ikuti 4 langkah agar hasil akurat</p>
+        </div>
+      </div>
+
+      <ul class="ska-list">
+        <li class="ska-item">
+          <span class="ska-item__icon ska-item__icon--mint">
+            <span class="material-symbols-outlined ska-icon-sm" aria-hidden="true">wb_sunny</span>
+          </span>
+          <p class="ska-item__text">Gunakan pencahayaan yang terang &amp; alami</p>
+        </li>
+
+        <li class="ska-item">
+          <span class="ska-item__icon ska-item__icon--mint">
+            <span class="material-symbols-outlined ska-icon-sm" aria-hidden="true">face</span>
+          </span>
+          <p class="ska-item__text">Pastikan wajah bersih tanpa makeup / kacamata</p>
+        </li>
+
+        <li class="ska-item">
+          <span class="ska-item__icon ska-item__icon--mint">
+            <span class="material-symbols-outlined ska-icon-sm" aria-hidden="true">center_focus_strong</span>
+          </span>
+          <p class="ska-item__text">Posisikan wajah tepat di dalam area kotak kamera</p>
+        </li>
+
+        <li class="ska-item">
+          <span class="ska-item__icon ska-item__icon--pink">
+            <span class="material-symbols-outlined ska-icon-sm" aria-hidden="true">info</span>
+          </span>
+          <p class="ska-item__text ska-item__text--muted">Hasil analisis bersifat informatif (bukan diagnosis medis)</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Bottom CTA -->
+    <footer class="scan-intro-footer">
+      <a id="btn-start-scan" href="scan-camera.html" class="btn-primary">
+        <span class="material-symbols-outlined btn-primary__icon" aria-hidden="true">photo_camera</span>
+        <span class="btn-primary__label">Mulai Scan</span>
+      </a>
+    </footer>
+  </main>
+
+  <!-- Toast Info -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/scan-intro.js"></script>
+</body>
+</html>

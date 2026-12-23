@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Splash Screen — SkinSync AI</title>
+  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/splash.css">
+</head>
+<body>
+  <main class="splash-screen">
+    <!-- Decorative subtle pastel circles -->
+    <div class="decor-circle decor-circle--top" aria-hidden="true"></div>
+    <div class="decor-circle decor-circle--bottom" aria-hidden="true"></div>
+
+    <!-- Top Badge -->
+    <div class="top-badge-wrap">
+      <span class="top-badge">
+        <span class="material-symbols-outlined top-badge__icon" aria-hidden="true">center_focus_strong</span>
+        <span class="top-badge__text">AI Skin Detection</span>
+      </span>
+    </div>
+
+    <!-- Center Minimalist Skin-Detection Logo & Brand -->
+    <section class="brand-section">
+      <div class="emblem-outer">
+        <div class="emblem-inner">
+          <div class="scan-line" aria-hidden="true"></div>
+
+          <svg class="emblem-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <path d="M12 24V16C12 13.7909 13.7909 12 16 12H24" stroke="#B5475F" stroke-width="3.5" stroke-linecap="round"></path>
+            <path d="M56 12H64C66.2091 12 68 13.7909 68 16V24" stroke="#B5475F" stroke-width="3.5" stroke-linecap="round"></path>
+            <path d="M12 56V64C12 66.2091 13.7909 68 16 68H24" stroke="#B5475F" stroke-width="3.5" stroke-linecap="round"></path>
+            <path d="M56 68H64C66.2091 68 68 66.2091 68 64V56" stroke="#B5475F" stroke-width="3.5" stroke-linecap="round"></path>
+            <path d="M40 21C30.6112 21 24 28.5 24 39.5C24 50.5 30.8 59 40 59C49.2 59 56 50.5 56 39.5C56 28.5 49.3888 21 40 21Z" fill="#FFFFFF" stroke="#2D7A69" stroke-width="2.8"></path>
+            <circle cx="34.5" cy="37.5" r="2" fill="#2D7A69"></circle>
+            <circle cx="45.5" cy="37.5" r="2" fill="#2D7A69"></circle>
+            <path d="M35.5 46C37 47.8 43 47.8 44.5 46" stroke="#F07890" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="brand-copy">
+        <div class="brand-title-row">
+          <h1 class="brand-title">SkinSync AI</h1>
+          <span class="material-symbols-outlined brand-sparkle" aria-hidden="true">auto_awesome</span>
+        </div>
+        <p class="brand-tagline">
+          Deteksi kondisi kulit wajah secara instan dan personal
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom Action & Loading Dots -->
+    <footer class="splash-footer">
+      <a href="login.html" class="btn-primary">
+        <span class="btn-primary__label">Mulai Sekarang</span>
+        <span class="material-symbols-outlined btn-primary__icon" aria-hidden="true">arrow_forward</span>
+      </a>
+      <div class="loading-dots" aria-hidden="true">
+        <span class="dot dot-1"></span>
+        <span class="dot dot-2"></span>
+        <span class="dot dot-3"></span>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

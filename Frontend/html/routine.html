@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Routine — SkinSync AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/routine.css">
+</head>
+<body>
+  <div class="routine-screen">
+    <!-- Top Brand & Notification -->
+    <header class="routine-header">
+      <div class="brand-title-row">
+        <span class="brand-title">SkinSync AI</span>
+        <span class="material-symbols-outlined icon-filled brand-sparkle" aria-hidden="true">auto_awesome</span>
+      </div>
+      <button id="btn-notif" type="button" aria-label="Notifikasi" class="btn-icon">
+        <span class="material-symbols-outlined btn-icon__symbol" aria-hidden="true">notifications</span>
+      </button>
+    </header>
+
+    <main class="routine-main">
+      <!-- Page Title + Progress Bar Card -->
+      <section class="progress-card" aria-label="Ringkasan progres harian">
+        <div class="progress-card__head">
+          <div class="progress-card__title-group">
+            <h1 class="routine-title">Daily Routine</h1>
+            <p id="routine-date" class="routine-date">Hari ini</p>
+          </div>
+          <span id="routine-badge" class="progress-badge" aria-live="polite">
+            67% Selesai hari ini
+          </span>
+        </div>
+
+        <div
+          id="routine-progress"
+          class="progress-track"
+          role="progressbar"
+          aria-label="Progres rutinitas harian"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="67"
+        >
+          <div id="routine-bar" class="progress-bar" style="width: 67%;"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Checklist (Fallback statis selaras dengan Default Seed Template) -->
+      <section id="routine-list" class="routine-list" aria-label="Daftar rutinitas harian">
+        <label class="routine-item is-completed" data-category="skincare">
+          <input type="checkbox" checked class="routine-check">
+          <span class="routine-item__text">Cuci muka dengan gentle cleanser</span>
+          <span class="routine-tag routine-tag--skincare">Skincare</span>
+        </label>
+
+        <label class="routine-item is-completed" data-category="skincare">
+          <input type="checkbox" checked class="routine-check">
+          <span class="routine-item__text">Gunakan pelembap / moisturizer</span>
+          <span class="routine-tag routine-tag--skincare">Skincare</span>
+        </label>
+
+        <label class="routine-item is-completed" data-category="skincare">
+          <input type="checkbox" checked class="routine-check">
+          <span class="routine-item__text">Gunakan sunscreen</span>
+          <span class="routine-tag routine-tag--skincare">Skincare</span>
+        </label>
+
+        <label class="routine-item" data-category="lifestyle">
+          <input type="checkbox" class="routine-check">
+          <span class="routine-item__text">Tidur lebih awal (sebelum 22.00)</span>
+          <span class="routine-tag routine-tag--lifestyle">Lifestyle</span>
+        </label>
+
+        <label class="routine-item" data-category="lifestyle">
+          <input type="checkbox" class="routine-check">
+          <span class="routine-item__text">Minum air putih minimal 2L</span>
+          <span class="routine-tag routine-tag--lifestyle">Lifestyle</span>
+        </label>
+
+        <label class="routine-item is-completed" data-category="lifestyle">
+          <input type="checkbox" checked class="routine-check">
+          <span class="routine-item__text">Makan real food &amp; perbanyak sayuran</span>
+          <span class="routine-tag routine-tag--lifestyle">Lifestyle</span>
+        </label>
+      </section>
+    </main>
+
+    <!-- Toast Pengingat & Status Sinkronisasi -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <nav aria-label="Navigasi utama" class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="material-symbols-outlined nav-item__icon" aria-hidden="true">home</span>
+        <span class="nav-item__label">Beranda</span>
+      </a>
+      <a href="routine.html" aria-current="page" class="nav-item is-active">
+        <span class="material-symbols-outlined icon-filled nav-item__icon" aria-hidden="true">check_circle</span>
+        <span class="nav-item__label">Daily Routine</span>
+      </a>
+      <a href="progress.html" class="nav-item">
+        <span class="material-symbols-outlined nav-item__icon" aria-hidden="true">monitoring</span>
+        <span class="nav-item__label">Progress</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <span class="material-symbols-outlined nav-item__icon" aria-hidden="true">person</span>
+        <span class="nav-item__label">Profil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../js/routine.js"></script>
+</body>
+</html>

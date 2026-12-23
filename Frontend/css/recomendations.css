@@ -1,0 +1,478 @@
+/* Design Tokens (Selaras dengan scan-result.css & beranda.css) */
+:root {
+  --color-primary: #B5475F;
+  --color-on-primary: #FFFFFF;
+  --color-coral-pink: #F07890;
+  --color-coral-pink-dark: #E05E78;
+  --color-secondary: #E5F4F0;
+  --color-on-secondary: #2D7A69;
+  --color-surface: #FFF0F2;
+  --color-on-surface: #2D2A32;
+  --color-surface-card: #FFFFFF;
+  --color-on-surface-card: #2D2A32;
+  --color-on-surface-variant: #6E6774;
+  --color-outline: #F3DDE1;
+  --color-status-warn-bg: #FEF3C7;
+  --color-status-warn-text: #92400E;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-page-margin: 20px;
+
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --shadow-card: 0 8px 24px rgba(240, 120, 144, 0.12);
+  --shadow-tab: 0 8px 24px rgba(240, 120, 144, 0.08);
+  --shadow-cta: 0 8px 24px rgba(240, 120, 144, 0.22);
+
+  --duration-state: 100ms;
+  --ease-state: ease-out;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Container Mobile-First */
+.rec-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background-color: var(--color-surface);
+  padding: var(--space-xl) var(--space-page-margin);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.rec-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Header */
+.rec-header {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.rec-title {
+  font-family: var(--font-headline);
+  font-size: clamp(17px, 4.8vw, 20px);
+  line-height: 26px;
+  letter-spacing: -0.2px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.header-spacer {
+  width: 44px;
+  height: 44px;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: var(--color-surface-card);
+  color: var(--color-on-surface-card);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--duration-state) var(--ease-state),
+    transform var(--duration-state) var(--ease-state);
+}
+
+.btn-icon:hover {
+  background-color: var(--color-secondary);
+}
+
+.btn-icon:active {
+  transform: scale(0.96);
+}
+
+.btn-icon__symbol {
+  font-size: 20px;
+}
+
+/* Context & Safety Banner */
+.context-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.context-badge {
+  max-width: 100%;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+  font-family: var(--font-label);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.safety-banner {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 12px var(--space-md);
+  background-color: var(--color-secondary);
+  border: 1px solid rgba(45, 122, 105, 0.2);
+  border-radius: var(--radius-md);
+  color: var(--color-on-secondary);
+}
+
+.safety-banner__icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.safety-banner__text {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* Tab Switcher */
+.tab-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  background-color: var(--color-surface-card);
+  padding: var(--space-xs);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-outline);
+  box-shadow: var(--shadow-tab);
+}
+
+.tab-btn {
+  min-height: 44px;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-state) var(--ease-state),
+    color var(--duration-state) var(--ease-state),
+    transform var(--duration-state) var(--ease-state);
+}
+
+.tab-btn:active {
+  transform: scale(0.98);
+}
+
+.tab-btn.is-active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* Panel & Ingredient Cards */
+.panel-section,
+.ingredient-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.ingredient-card {
+  background-color: var(--color-surface-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.ingredient-card__media,
+.ingredient-card__img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.ingredient-card__img {
+  object-fit: cover;
+  background-color: var(--color-surface);
+  display: block;
+}
+
+.ingredient-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ingredient-card__media--mint {
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+.ingredient-card__media--pink {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.ingredient-card__icon {
+  font-size: 28px;
+}
+
+.ingredient-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.ingredient-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+.ingredient-card__name {
+  font-family: var(--font-title);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-on-surface-card);
+}
+
+.usage-badge {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  font-family: var(--font-label);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.usage-badge--mint {
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+.usage-badge--pink {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.ingredient-card__benefit {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-on-surface-variant);
+  text-wrap: pretty;
+}
+
+/* Catatan Keamanan */
+.safety-note {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-on-secondary);
+}
+
+.safety-note.is-caution {
+  color: var(--color-status-warn-text);
+  background-color: var(--color-status-warn-bg);
+  padding: 4px var(--space-sm);
+  border-radius: var(--radius-sm);
+}
+
+.safety-note__icon {
+  font-size: 15px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Empty State */
+.empty-state {
+  background-color: var(--color-surface-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-on-surface-variant);
+}
+
+/* Panel 2: Care Steps Card */
+.care-card {
+  background-color: var(--color-surface-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.care-card__title {
+  font-family: var(--font-title);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-on-surface-card);
+}
+
+.care-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.care-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-on-surface-card);
+}
+
+.care-list__icon {
+  font-size: 20px;
+  color: var(--color-on-secondary);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Bottom CTA */
+.rec-footer {
+  padding-top: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.btn-primary {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-xl);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-cta);
+  transition:
+    background-color var(--duration-state) var(--ease-state),
+    transform var(--duration-state) var(--ease-state);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-coral-pink-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary__label {
+  font-family: var(--font-label);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.disclaimer-note {
+  font-family: var(--font-label);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  text-align: center;
+}
+
+/* Hormati preferensi pengurangan animasi pengguna */
+@media (prefers-reduced-motion: reduce) {
+  .btn-icon,
+  .tab-btn,
+  .btn-primary {
+    transition: none;
+  }
+}

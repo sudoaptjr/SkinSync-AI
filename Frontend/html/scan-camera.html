@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamera Deteksi Wajah — SkinSync AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/scan-camera.css">
+</head>
+<body>
+  <main class="camera-screen">
+    <!-- Live Camera Viewfinder & Fallback Surface -->
+    <div class="camera-backdrop" aria-hidden="true">
+      <video id="camera-feed" class="camera-video is-mirrored" autoplay playsinline muted></video>
+    </div>
+    <canvas id="capture-canvas" hidden></canvas>
+    <input id="gallery-input" type="file" accept="image/*" hidden>
+
+    <!-- Top Controls -->
+    <header class="camera-header">
+      <a href="scan.html" aria-label="Kembali" class="btn-circle-sm">
+        <span class="material-symbols-outlined icon-20" aria-hidden="true">arrow_back_ios_new</span>
+      </a>
+
+      <span class="camera-title-pill">Scan Kulit</span>
+
+      <button id="flash-toggle-btn" type="button" aria-label="Nyalakan flash" aria-pressed="false" class="btn-circle-sm">
+        <span id="flash-icon" class="material-symbols-outlined icon-20" aria-hidden="true">flash_on</span>
+      </button>
+    </header>
+
+    <!-- Center Face Detection Box Overlay -->
+    <section class="camera-overlay">
+      <!-- Face Detection Status Pill (Ketuk untuk simulasi status deteksi) -->
+      <button id="detection-status-pill" type="button" aria-live="polite" class="status-pill">
+        <span id="detection-status-icon" class="material-symbols-outlined status-pill__icon" aria-hidden="true">center_focus_weak</span>
+        <span id="detection-status-text" class="status-pill__text">Mencari wajah...</span>
+      </button>
+
+      <div
+        id="detection-box"
+        role="button"
+        tabindex="0"
+        aria-label="Area deteksi wajah, ketuk untuk simulasi status deteksi"
+        class="detection-box"
+      >
+        <span class="detection-bracket detection-bracket--tl"></span>
+        <span class="detection-bracket detection-bracket--tr"></span>
+        <span class="detection-bracket detection-bracket--bl"></span>
+        <span class="detection-bracket detection-bracket--br"></span>
+      </div>
+
+      <p id="detection-guide-text" class="guide-text">
+        Posisikan wajah Anda di dalam kotak — Pastikan pencahayaan cukup
+      </p>
+    </section>
+
+    <!-- Bottom Camera Controls -->
+    <footer class="camera-controls">
+      <button id="gallery-btn" type="button" aria-label="Pilih dari galeri" class="btn-control">
+        <span class="material-symbols-outlined icon-24" aria-hidden="true">photo_library</span>
+      </button>
+
+      <!-- Shutter Button -->
+      <button id="shutter-btn" type="button" aria-label="Ambil foto scan wajah" class="btn-shutter">
+        <span class="btn-shutter__inner">
+          <span class="material-symbols-outlined btn-shutter__icon" aria-hidden="true">photo_camera</span>
+        </span>
+      </button>
+
+      <button id="flip-camera-btn" type="button" aria-label="Balik kamera" class="btn-control">
+        <span class="material-symbols-outlined icon-24" aria-hidden="true">flip_camera_ios</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Toast Info -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/scan-camera.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk dan Daftar — SkinSync AI</title>
+  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+  <main class="auth-screen">
+    <!-- Ornamen lingkaran pastel -->
+    <div class="decor-circle" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="auth-header">
+      <div class="brand-title-row">
+        <h1 class="brand-title">SkinSync AI</h1>
+        <span class="material-symbols-outlined brand-sparkle" aria-hidden="true">auto_awesome</span>
+      </div>
+      <p id="auth-subtitle" class="auth-subtitle">Masuk untuk mulai merawat kulitmu ♡</p>
+    </header>
+
+    <!-- Mode Switcher (Masuk | Daftar) -->
+    <section class="auth-content">
+      <div class="tab-switcher" role="tablist" aria-label="Pilih mode autentikasi">
+        <button id="tab-login" type="button" role="tab" aria-selected="true" class="tab-btn is-active">
+          <span>Masuk</span>
+        </button>
+        <button id="tab-register" type="button" role="tab" aria-selected="false" class="tab-btn">
+          <span>Daftar</span>
+        </button>
+      </div>
+
+      <!-- Auth Card -->
+      <form id="auth-form" class="auth-card" novalidate>
+        <!-- Username field (tampil saat mode Daftar) -->
+        <label id="username-field" class="form-field" hidden>
+          <span class="form-label">Username</span>
+          <div class="input-wrap">
+            <span class="material-symbols-outlined input-icon" aria-hidden="true">person</span>
+            <input
+              id="username-input"
+              type="text"
+              placeholder="Masukkan Username"
+              autocomplete="username"
+              class="input-control"
+            >
+          </div>
+        </label>
+
+        <!-- Email -->
+        <label class="form-field">
+          <span class="form-label">Email</span>
+          <div class="input-wrap">
+            <span class="material-symbols-outlined input-icon" aria-hidden="true">mail</span>
+            <input
+              id="email-input"
+              type="email"
+              placeholder="Masukkan Email"
+              inputmode="email"
+              autocomplete="email"
+              required
+              class="input-control"
+            >
+          </div>
+        </label>
+
+        <!-- Password with Eye Toggle -->
+        <label class="form-field">
+          <span class="form-label">Password</span>
+          <div class="input-wrap">
+            <span class="material-symbols-outlined input-icon" aria-hidden="true">lock</span>
+            <input
+              id="password-input"
+              type="password"
+              placeholder="Masukkan kata sandi"
+              autocomplete="current-password"
+              required
+              class="input-control input-control--password"
+            >
+            <button id="toggle-password" type="button" aria-label="Tampilkan kata sandi" class="toggle-password-btn">
+              <span id="eye-icon" class="material-symbols-outlined toggle-password-icon" aria-hidden="true">visibility_off</span>
+            </button>
+          </div>
+        </label>
+
+        <!-- Pesan error validasi -->
+        <p id="auth-error" class="form-error" role="alert" hidden></p>
+
+        <div id="login-extras" class="login-extras">
+          <label class="remember-label">
+            <input id="remember-checkbox" type="checkbox" class="remember-checkbox">
+            <span class="remember-text">Ingat saya</span>
+          </label>
+          <a id="forgot-link" href="#lupa-password" class="forgot-link">Lupa password?</a>
+        </div>
+
+        <!-- Primary Pill CTA -->
+        <button id="auth-submit-btn" type="submit" class="btn-primary">
+          <span id="auth-submit-text">Masuk</span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-text">atau masuk dengan</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- Social Login Buttons -->
+      <div class="social-group">
+        <button id="btn-google" type="button" aria-label="Masuk dengan Google" class="btn-social">
+          <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.77 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.91 6.16-4.91z"></path>
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.71 2.88c2.17-2 3.71-4.94 3.71-8.7z"></path>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"></path>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.71-2.88c-.98.66-2.23 1.06-3.57 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path>
+          </svg>
+        </button>
+        <button id="btn-apple" type="button" aria-label="Masuk dengan Apple" class="btn-social">
+          <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <footer class="auth-footer">
+      <p id="auth-footer-text" class="auth-footer-text">
+        <span id="auth-footer-label">Belum punya akun?</span>
+        <button id="switch-to-register" type="button" class="switch-link-btn">Daftar sekarang</button>
+      </p>
+    </footer>
+  </main>
+
+  <script src="../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Pengguna — SkinSync AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body>
+  <div class="profile-screen">
+    <!-- Top Brand & Notification -->
+    <header class="profile-header">
+      <div class="brand-title-row">
+        <span class="brand-title">SkinSync AI</span>
+        <span class="material-symbols-outlined icon-filled brand-sparkle" aria-hidden="true">auto_awesome</span>
+      </div>
+      <button id="btn-notif" type="button" aria-label="Notifikasi" class="btn-icon">
+        <span class="material-symbols-outlined btn-icon__symbol" aria-hidden="true">notifications</span>
+      </button>
+    </header>
+
+    <main class="profile-main">
+      <h1 class="page-title">Profil Pengguna</h1>
+
+      <!-- Identity Block -->
+      <section class="identity-card" aria-label="Identitas akun">
+        <div class="avatar-wrap">
+          <div id="profile-avatar" role="img" aria-label="Foto profil pengguna" class="profile-avatar">
+            <span class="material-symbols-outlined profile-avatar__icon" aria-hidden="true">person</span>
+          </div>
+          <button
+            id="btn-edit-avatar"
+            type="button"
+            aria-label="Ubah foto dan profil"
+            class="avatar-edit-btn"
+          >
+            <span class="material-symbols-outlined avatar-edit-btn__icon" aria-hidden="true">edit</span>
+          </button>
+        </div>
+
+        <div class="identity-copy">
+          <h2 id="profile-nickname" class="identity-name">Bilqis Nasywa</h2>
+          <p id="profile-username" class="identity-username">@bilqisnasywa</p>
+          <p id="profile-email" class="identity-email">bilqisnasywa@email.com</p>
+        </div>
+
+        <button id="btn-edit-profile" type="button" class="btn-edit-pill">
+          <span class="material-symbols-outlined btn-edit-pill__icon" aria-hidden="true">edit_square</span>
+          <span>Edit Profil</span>
+        </button>
+      </section>
+
+      <!-- Settings Menu List -->
+      <section class="settings-card" aria-label="Pengaturan akun dan aplikasi">
+        <a href="identity.html" class="menu-row">
+          <div class="menu-row__left">
+            <span class="material-symbols-outlined menu-row__icon" aria-hidden="true">manage_accounts</span>
+            <span class="menu-row__label">Identitas Kulit</span>
+          </div>
+          <span class="material-symbols-outlined menu-row__chevron" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <div class="menu-row menu-row--static">
+          <div class="menu-row__left">
+            <span class="material-symbols-outlined menu-row__icon" aria-hidden="true">notifications_active</span>
+            <span class="menu-row__label">Notifikasi</span>
+          </div>
+          <button
+            id="notif-toggle"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            aria-label="Aktifkan notifikasi"
+            class="switch-btn is-on"
+          >
+            <span class="switch-btn__thumb" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <button id="btn-language" type="button" class="menu-row">
+          <div class="menu-row__left">
+            <span class="material-symbols-outlined menu-row__icon" aria-hidden="true">language</span>
+            <span class="menu-row__label">Bahasa</span>
+          </div>
+          <div class="menu-row__right">
+            <span id="language-value" class="menu-row__meta">Bahasa Indonesia</span>
+            <span class="material-symbols-outlined menu-row__chevron" aria-hidden="true">chevron_right</span>
+          </div>
+        </button>
+
+        <a href="help.html#tentang" class="menu-row">
+          <div class="menu-row__left">
+            <span class="material-symbols-outlined menu-row__icon" aria-hidden="true">info</span>
+            <span class="menu-row__label">Tentang SkinSync AI</span>
+          </div>
+          <span class="material-symbols-outlined menu-row__chevron" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="help.html#faq" class="menu-row">
+          <div class="menu-row__left">
+            <span class="material-symbols-outlined menu-row__icon" aria-hidden="true">help</span>
+            <span class="menu-row__label">Bantuan &amp; FAQ</span>
+          </div>
+          <span class="material-symbols-outlined menu-row__chevron" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Isolated Logout Action -->
+      <button id="btn-logout" type="button" class="btn-logout">
+        <span class="material-symbols-outlined btn-logout__icon" aria-hidden="true">logout</span>
+        <span class="btn-logout__label">Keluar Akun</span>
+      </button>
+    </main>
+
+    <!-- Modal Edit Profil (FR-08: Foto, Nickname, Username) -->
+    <div id="edit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" hidden>
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h2 id="edit-modal-title" class="modal-title">Edit Profil</h2>
+          <button id="btn-close-modal" type="button" aria-label="Tutup jendela edit profil" class="btn-close">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="edit-profile-form" class="modal-form" novalidate>
+          <div class="avatar-picker">
+            <div id="edit-avatar-preview" class="avatar-picker__preview" aria-hidden="true">
+              <span class="material-symbols-outlined avatar-picker__icon">person</span>
+            </div>
+            <label for="edit-avatar-input" class="avatar-picker__btn">
+              <span class="material-symbols-outlined avatar-picker__btn-icon" aria-hidden="true">photo_camera</span>
+              <span>Pilih Foto</span>
+            </label>
+            <input id="edit-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+
+          <label class="form-field">
+            <span class="form-label">Nama Panggilan (Nickname)</span>
+            <input
+              id="edit-nickname"
+              type="text"
+              maxlength="40"
+              placeholder="Bilqis Nasywa"
+              required
+              class="input-control"
+            >
+          </label>
+
+          <label class="form-field">
+            <span class="form-label">Username</span>
+            <div class="input-prefix-wrap">
+              <span class="input-prefix" aria-hidden="true">@</span>
+              <input
+                id="edit-username"
+                type="text"
+                maxlength="30"
+                placeholder="bilqisnasywa"
+                required
+                class="input-control input-control--prefixed"
+              >
+            </div>
+          </label>
+
+          <p id="edit-error" class="form-error" role="alert" hidden></p>
+
+          <div class="modal-actions">
+            <button id="btn-cancel-edit" type="button" class="btn-secondary">Batal</button>
+            <button id="btn-save-edit" type="submit" class="btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <nav aria-label="Navigasi utama" class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <span class="material-symbols-outlined nav-item__icon" aria-hidden="true">home</span>
+        <span class="nav-item__label">Beranda</span>
+      </a>
+      <a href="routine.html" class="nav-item">
+        <span class="material-symbols-outlined nav-item__icon" aria-hidden="true">check_circle</span>
+        <span class="nav-item__label">Daily Routine</span>
+      </a>
+      <a href="progress.html" class="nav-item">
+        <span class="material-symbols-outlined nav-item__icon" aria-hidden="true">monitoring</span>
+        <span class="nav-item__label">Progress</span>
+      </a>
+      <a href="profile.html" aria-current="page" class="nav-item is-active">
+        <span class="material-symbols-outlined icon-filled nav-item__icon" aria-hidden="true">person</span>
+        <span class="nav-item__label">Profil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../js/profile.js"></script>
+</body>
+</html>

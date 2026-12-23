@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekomendasi Kandungan — SkinSync AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/recommendations.css">
+</head>
+<body>
+  <main class="rec-screen">
+    <div class="rec-top">
+      <!-- Header -->
+      <header class="rec-header">
+        <a href="scan-result.html" aria-label="Kembali ke hasil analisis" class="btn-icon">
+          <span class="material-symbols-outlined btn-icon__symbol" aria-hidden="true">arrow_back_ios_new</span>
+        </a>
+        <h1 class="rec-title">Rekomendasi Kandungan</h1>
+        <div class="header-spacer" aria-hidden="true"></div>
+      </header>
+
+      <!-- Ringkasan Kondisi & Status Keamanan (diperbarui dinamis oleh JS) -->
+      <section class="context-wrap" aria-label="Ringkasan kondisi kulit">
+        <span id="context-badge" class="context-badge">
+          Disesuaikan untuk: Kulit Kering, Acne &amp; Chicken Skin
+        </span>
+        <div id="pregnancy-banner" class="safety-banner" role="note" hidden>
+          <span class="material-symbols-outlined safety-banner__icon" aria-hidden="true">verified_user</span>
+          <p class="safety-banner__text">
+            Daftar ini telah disaring sesuai profil kehamilan/menyusui. Konsultasikan ke dokter bila ragu.
+          </p>
+        </div>
+      </section>
+
+      <!-- Tab Toggle: Kandungan | Perawatan -->
+      <div class="tab-switcher" role="tablist" aria-label="Kategori rekomendasi">
+        <button
+          id="tab-kandungan"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-kandungan"
+          tabindex="0"
+          class="tab-btn is-active"
+        >
+          Kandungan
+        </button>
+        <button
+          id="tab-perawatan"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-perawatan"
+          tabindex="-1"
+          class="tab-btn"
+        >
+          Perawatan
+        </button>
+      </div>
+
+      <!-- Panel 1: Kandungan Aktif -->
+      <section
+        id="panel-kandungan"
+        role="tabpanel"
+        aria-labelledby="tab-kandungan"
+        class="panel-section"
+      >
+        <div id="ingredient-list" class="ingredient-list">
+          <article class="ingredient-card">
+            <!-- Ganti isi div ini dengan <img src="../assets/serum_dropper_clay.jpg" alt="Botol serum Niacinamide" class="ingredient-card__img"> jika aset lokal sudah tersedia -->
+            <div class="ingredient-card__media ingredient-card__media--mint" aria-hidden="true">
+              <span class="material-symbols-outlined ingredient-card__icon">science</span>
+            </div>
+            <div class="ingredient-card__body">
+              <div class="ingredient-card__head">
+                <h2 class="ingredient-card__name">Niacinamide</h2>
+                <span class="usage-badge usage-badge--mint">Pagi &amp; Malam</span>
+              </div>
+              <p class="ingredient-card__benefit">
+                Meredakan kemerahan jerawat dan memperkuat skin barrier.
+              </p>
+              <div class="safety-note">
+                <span class="material-symbols-outlined safety-note__icon" aria-hidden="true">verified_user</span>
+                <span>Umumnya ramah untuk kulit sensitif &amp; ibu hamil</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ingredient-card">
+            <div class="ingredient-card__media ingredient-card__media--mint" aria-hidden="true">
+              <span class="material-symbols-outlined ingredient-card__icon">water_drop</span>
+            </div>
+            <div class="ingredient-card__body">
+              <div class="ingredient-card__head">
+                <h2 class="ingredient-card__name">Ceramide</h2>
+                <span class="usage-badge usage-badge--mint">Pagi &amp; Malam</span>
+              </div>
+              <p class="ingredient-card__benefit">
+                Mengunci kelembapan untuk kulit kering agar tetap kenyal.
+              </p>
+              <div class="safety-note">
+                <span class="material-symbols-outlined safety-note__icon" aria-hidden="true">verified_user</span>
+                <span>Umumnya ramah untuk kulit sensitif &amp; ibu hamil</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ingredient-card">
+            <div class="ingredient-card__media ingredient-card__media--pink" aria-hidden="true">
+              <span class="material-symbols-outlined ingredient-card__icon">spa</span>
+            </div>
+            <div class="ingredient-card__body">
+              <div class="ingredient-card__head">
+                <h2 class="ingredient-card__name">Salicylic Acid</h2>
+                <span class="usage-badge usage-badge--pink">Malam</span>
+              </div>
+              <p class="ingredient-card__benefit">
+                Membersihkan pori-pori tersumbat dan menghaluskan chicken skin.
+              </p>
+              <div class="safety-note is-caution">
+                <span class="material-symbols-outlined safety-note__icon" aria-hidden="true">info</span>
+                <span>Gunakan bertahap; umumnya dihindari saat hamil/menyusui</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ingredient-card">
+            <div class="ingredient-card__media ingredient-card__media--mint" aria-hidden="true">
+              <span class="material-symbols-outlined ingredient-card__icon">opacity</span>
+            </div>
+            <div class="ingredient-card__body">
+              <div class="ingredient-card__head">
+                <h2 class="ingredient-card__name">Hyaluronic Acid</h2>
+                <span class="usage-badge usage-badge--mint">Pagi</span>
+              </div>
+              <p class="ingredient-card__benefit">
+                Menarik hidrasi ke lapisan kulit agar tampak lebih plumpy.
+              </p>
+              <div class="safety-note">
+                <span class="material-symbols-outlined safety-note__icon" aria-hidden="true">verified_user</span>
+                <span>Umumnya ramah untuk kulit sensitif &amp; ibu hamil</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Panel 2: Perawatan -->
+      <section
+        id="panel-perawatan"
+        role="tabpanel"
+        aria-labelledby="tab-perawatan"
+        class="panel-section"
+        hidden
+      >
+        <article class="care-card">
+          <h2 class="care-card__title">Urutan Perawatan Disarankan</h2>
+          <ul id="care-steps-list" class="care-list">
+            <li class="care-list__item">
+              <span class="material-symbols-outlined care-list__icon" aria-hidden="true">check_circle</span>
+              <span>Cuci muka dengan gentle cleanser pH seimbang</span>
+            </li>
+            <li class="care-list__item">
+              <span class="material-symbols-outlined care-list__icon" aria-hidden="true">check_circle</span>
+              <span>Gunakan hydrating toner &amp; serum Niacinamide</span>
+            </li>
+            <li class="care-list__item">
+              <span class="material-symbols-outlined care-list__icon" aria-hidden="true">check_circle</span>
+              <span>Kunci dengan moisturizer kaya Ceramide</span>
+            </li>
+            <li class="care-list__item">
+              <span class="material-symbols-outlined care-list__icon" aria-hidden="true">check_circle</span>
+              <span>Lindungi kulit dengan sunscreen SPF 50 di pagi hari</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+    </div>
+
+    <!-- Bottom CTA -->
+    <footer class="rec-footer">
+      <a href="index.html" class="btn-primary">
+        <span class="btn-primary__label">Kembali ke Beranda</span>
+      </a>
+      <p class="disclaimer-note">
+        Rekomendasi bersifat edukatif dan bukan pengganti konsultasi dokter kulit.
+      </p>
+    </footer>
+  </main>
+
+  <script src="../js/recommendations.js"></script>
+</body>
+</html>

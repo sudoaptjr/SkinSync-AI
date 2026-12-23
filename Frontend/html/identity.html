@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Identitas Kulit — SkinSync AI</title>
+  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/identity.css">
+</head>
+<body>
+  <main class="identity-screen">
+    <!-- Top Bar + Stepper -->
+    <div class="identity-top">
+      <div class="top-bar">
+        <a href="login.html" aria-label="Kembali" class="btn-icon">
+          <span class="material-symbols-outlined btn-icon__symbol" aria-hidden="true">arrow_back_ios_new</span>
+        </a>
+        <div class="stepper" aria-label="Langkah 2 dari 3">
+          <span class="stepper__dot"></span>
+          <span class="stepper__dot stepper__dot--active"></span>
+          <span class="stepper__dot"></span>
+        </div>
+        <div class="top-bar__spacer"></div>
+      </div>
+
+      <header class="identity-header">
+        <h1 class="identity-title">Identitas Kulit</h1>
+        <p class="identity-subtitle">Isi data untuk rekomendasi yang tepat</p>
+      </header>
+    </div>
+
+    <!-- Form Sections -->
+    <section class="identity-sections">
+      <!-- Tipe Kulit -->
+      <div class="form-card">
+        <h2 class="card-title">Tipe Kulit Kamu</h2>
+        <div class="chip-group" data-chip-group="skin-type">
+          <button type="button" data-value="Kering" aria-pressed="true" class="chip-option is-selected">
+            <span>Kering</span>
+          </button>
+          <button type="button" data-value="Berminyak" aria-pressed="false" class="chip-option">
+            <span>Berminyak</span>
+          </button>
+          <button type="button" data-value="Kombinasi" aria-pressed="false" class="chip-option">
+            <span>Kombinasi</span>
+          </button>
+          <button type="button" data-value="Sensitif" aria-pressed="false" class="chip-option">
+            <span>Sensitif</span>
+          </button>
+          <button type="button" data-value="Normal" aria-pressed="false" class="chip-option">
+            <span>Normal</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Hamil / Menyusui -->
+      <div class="form-card">
+        <h2 class="card-title">Status Hamil / Menyusui</h2>
+        <div class="chip-grid" data-chip-group="pregnant">
+          <button type="button" data-value="1" aria-pressed="false" class="chip-option">
+            <span>Ya</span>
+          </button>
+          <button type="button" data-value="0" aria-pressed="true" class="chip-option is-selected">
+            <span>Tidak</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pengeluaran Skincare per Bulan -->
+      <div class="form-card">
+        <h2 class="card-title">Pengeluaran Skincare per Bulan</h2>
+        <div class="chip-group" data-chip-group="budget">
+          <button type="button" data-value="< 100rb" aria-pressed="false" class="chip-option">
+            <span>&lt; 100rb</span>
+          </button>
+          <button type="button" data-value="100rb - 300rb" aria-pressed="true" class="chip-option is-selected">
+            <span>100rb - 300rb</span>
+          </button>
+          <button type="button" data-value="> 300rb" aria-pressed="false" class="chip-option">
+            <span>&gt; 300rb</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Umur -->
+      <div class="form-card form-card--row">
+        <label for="age-input" class="card-title">Umur Kamu</label>
+        <div class="age-field">
+          <input id="age-input" type="number" inputmode="numeric" value="22" min="12" max="90" class="age-input">
+          <span class="age-unit">Tahun</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -> Masuk ke Halaman Utama (Dashboard) -->
+    <footer class="identity-footer">
+      <a id="btn-continue" href="dashboard.html" class="btn-primary">
+        <span class="btn-primary__label">Lanjutkan</span>
+        <span class="material-symbols-outlined btn-primary__icon" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+  </main>
+
+  <script src="../js/identity.js"></script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+/* Design Tokens (Selaras dengan login.css & beranda.css) */
+:root {
+  --color-primary: #B5475F;
+  --color-on-primary: #FFFFFF;
+  --color-coral-pink: #F07890;
+  --color-coral-pink-dark: #E05E78;
+  --color-on-coral-pink: #2D2A32;
+  --color-secondary: #E5F4F0;
+  --color-on-secondary: #2D7A69;
+  --color-surface: #FFF0F2;
+  --color-on-surface: #2D2A32;
+  --color-surface-card: #FFFFFF;
+  --color-on-surface-card: #2D2A32;
+  --color-on-surface-variant: #6E6774;
+  --color-outline: #F3DDE1;
+
+  --color-status-good: #2E8B57;
+  --color-status-warn: #D97706;
+  --color-status-warn-bg: #FEF3C7;
+  --color-status-alert: #E11D48;
+  --color-status-alert-bg: #FFE4E6;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-page-margin: 20px;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --shadow-card: 0 8px 24px rgba(240, 120, 144, 0.12);
+  --shadow-cta: 0 8px 24px rgba(240, 120, 144, 0.22);
+
+  --duration-state: 100ms;
+  --ease-state: ease-out;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Material Symbols Helper */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Main Mobile-First Container */
+.result-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background-color: var(--color-surface);
+  padding: var(--space-xl) var(--space-page-margin);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+/* Header */
+.result-header {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.result-title {
+  font-family: var(--font-headline);
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+  text-align: center;
+}
+
+.header-spacer {
+  width: 44px;
+  height: 44px;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: var(--color-surface-card);
+  color: var(--color-on-surface-card);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--duration-state) var(--ease-state),
+    transform var(--duration-state) var(--ease-state);
+}
+
+.btn-icon:hover {
+  background-color: var(--color-secondary);
+}
+
+.btn-icon:active {
+  transform: scale(0.96);
+}
+
+.btn-icon__symbol {
+  font-size: 20px;
+}
+
+/* Circular Progress & Status Badge */
+.score-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.progress-wrap {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring__track,
+.progress-ring__bar {
+  fill: none;
+  stroke-width: 14;
+}
+
+.progress-ring__track {
+  stroke: var(--color-outline);
+}
+
+.progress-ring__bar {
+  stroke: var(--color-on-secondary);
+  stroke-linecap: round;
+  transition:
+    stroke-dashoffset 700ms cubic-bezier(0.2, 0, 0, 1),
+    stroke 250ms ease;
+}
+
+.progress-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.progress-label__value {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.4px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-label__caption {
+  font-family: var(--font-label);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+}
+
+.status-badge {
+  max-width: 100%;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+  font-family: var(--font-label);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  font-weight: 500;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.status-badge.is-warn {
+  background-color: var(--color-status-warn-bg);
+  color: #B45309;
+}
+
+.status-badge.is-alert {
+  background-color: var(--color-status-alert-bg);
+  color: #BE123C;
+}
+
+/* Description & Details Card */
+.result-card {
+  background-color: var(--color-surface-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.result-summary {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  color: var(--color-on-surface-card);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.detail-list {
+  border-top: 1px solid var(--color-outline);
+  padding-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+}
+
+.detail-row__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  color: var(--color-on-surface-variant);
+}
+
+.detail-row__icon {
+  font-size: 18px;
+}
+
+.detail-row__icon--primary {
+  color: var(--color-primary);
+}
+
+.detail-row__icon--warn {
+  color: var(--color-status-warn);
+}
+
+.detail-row__icon--mint {
+  color: var(--color-on-secondary);
+}
+
+.detail-row__value {
+  font-family: var(--font-label);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--color-on-surface-card);
+  text-align: right;
+  overflow-wrap: break-word;
+}
+
+/* Bottom CTA & Note */
+.result-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.btn-primary {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-xl);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-cta);
+  transition:
+    background-color var(--duration-state) var(--ease-state),
+    transform var(--duration-state) var(--ease-state);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-coral-pink-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary__label {
+  font-family: var(--font-label);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.btn-primary__icon {
+  font-size: 18px;
+}
+
+.disclaimer-note {
+  font-family: var(--font-label);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  text-align: center;
+}
+
+/* Hormati preferensi pengurangan animasi pengguna */
+@media (prefers-reduced-motion: reduce) {
+  .progress-ring__bar,
+  .btn-icon,
+  .btn-primary {
+    transition: none;
+  }
+}

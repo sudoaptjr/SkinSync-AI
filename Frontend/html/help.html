@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bantuan &amp; Tentang — SkinSync AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/help.css">
+</head>
+<body>
+  <main class="help-screen">
+    <div class="help-top">
+      <!-- Header -->
+      <header class="help-header">
+        <a href="profile.html" aria-label="Kembali ke profil" class="btn-icon">
+          <span class="material-symbols-outlined btn-icon__symbol" aria-hidden="true">arrow_back_ios_new</span>
+        </a>
+        <h1 class="help-title">Bantuan &amp; Tentang</h1>
+        <div class="header-spacer" aria-hidden="true"></div>
+      </header>
+
+      <!-- About SkinSync AI Card -->
+      <section id="tentang" class="about-card" aria-label="Tentang aplikasi SkinSync AI">
+        <div class="about-card__head">
+          <span class="about-card__badge" aria-hidden="true">
+            <span class="material-symbols-outlined icon-filled about-card__icon">auto_awesome</span>
+          </span>
+          <div>
+            <h2 class="about-card__title">SkinSync AI</h2>
+            <p class="about-card__version">Versi 1.0.0</p>
+          </div>
+        </div>
+        <p class="about-card__desc">
+          Platform beauty-tech untuk deteksi kondisi kulit wajah berbasis AI, rekomendasi kandungan skincare personal, dan pelacakan rutinitas harian.
+        </p>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section id="faq" class="faq-section" aria-label="Pertanyaan umum">
+        <h2 class="section-title">Pertanyaan Umum (FAQ)</h2>
+
+        <div id="faq-list" class="faq-card">
+          <div class="faq-item is-open">
+            <button
+              id="faq-trigger-1"
+              type="button"
+              aria-expanded="true"
+              aria-controls="faq-panel-1"
+              class="faq-trigger"
+            >
+              <span class="faq-trigger__label">Apakah hasil Scan AI merupakan diagnosis medis?</span>
+              <span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div
+              id="faq-panel-1"
+              role="region"
+              aria-labelledby="faq-trigger-1"
+              class="faq-panel"
+            >
+              <p class="faq-panel__text">
+                Tidak. Hasil analisis SkinSync AI bersifat informatif untuk membantu memilih perawatan harian, bukan pengganti konsultasi dokter kulit.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              id="faq-trigger-2"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-panel-2"
+              class="faq-trigger"
+            >
+              <span class="faq-trigger__label">Kapan waktu terbaik melakukan Scan Kulit?</span>
+              <span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div
+              id="faq-panel-2"
+              role="region"
+              aria-labelledby="faq-trigger-2"
+              class="faq-panel"
+              hidden
+            >
+              <p class="faq-panel__text">
+                Lakukan scan di pagi atau siang hari dengan cahaya alami yang cukup, dalam kondisi wajah bersih tanpa makeup atau kacamata.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              id="faq-trigger-3"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-panel-3"
+              class="faq-trigger"
+            >
+              <span class="faq-trigger__label">Bagaimana cara mengubah tipe kulit saya?</span>
+              <span class="material-symbols-outlined faq-icon" aria-hidden="true">expand_more</span>
+            </button>
+            <div
+              id="faq-panel-3"
+              role="region"
+              aria-labelledby="faq-trigger-3"
+              class="faq-panel"
+              hidden
+            >
+              <p class="faq-panel__text">
+                Kamu dapat memperbarui tipe kulit dan preferensi kapan saja melalui menu Profil lalu pilih Identitas Kulit.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Action Buttons -->
+    <footer class="help-footer">
+      <button id="btn-support" type="button" class="btn-primary">
+        <span class="material-symbols-outlined btn-primary__icon" aria-hidden="true">support_agent</span>
+        <span class="btn-primary__label">Hubungi Bantuan</span>
+      </button>
+
+      <button id="btn-logout" type="button" class="btn-logout">
+        <span class="material-symbols-outlined btn-logout__icon" aria-hidden="true">logout</span>
+        <span class="btn-logout__label">Keluar Akun</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Modal Kontak Bantuan -->
+  <div id="support-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="support-modal-title" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="support-modal-title" class="modal-title">Pusat Bantuan</h2>
+        <button id="btn-close-support" type="button" aria-label="Tutup jendela bantuan" class="btn-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <p class="modal-desc">
+        Punya kendala saat scan wajah atau pertanyaan seputar akun SkinSync AI? Hubungi tim kami melalui email berikut:
+      </p>
+
+      <div class="support-box">
+        <span class="material-symbols-outlined support-box__icon" aria-hidden="true">mail</span>
+        <div class="support-box__info">
+          <span class="support-box__label">Email Dukungan</span>
+          <span id="support-email-text" class="support-box__value">bantuan@skinsync-ai.app</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-copy-email" type="button" class="btn-secondary">Salin Email</button>
+        <a href="mailto:bantuan@skinsync-ai.app?subject=Bantuan%20SkinSync%20AI" class="btn-primary">
+          <span class="btn-primary__label">Kirim Email</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/help.js"></script>
+</body>
+</html>

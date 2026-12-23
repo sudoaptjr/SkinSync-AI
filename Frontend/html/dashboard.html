@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — SkinSync AI</title>
+  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <div class="home-screen">
+    <!-- Top Brand & Notification -->
+    <header class="home-header">
+      <div class="brand-title-row">
+        <span class="brand-title">SkinSync AI</span>
+        <span class="material-symbols-outlined icon-filled brand-sparkle" aria-hidden="true">auto_awesome</span>
+      </div>
+      <button id="btn-notif" type="button" aria-label="Notifikasi" class="btn-icon">
+        <span class="material-symbols-outlined btn-icon__symbol" aria-hidden="true">notifications</span>
+        <span id="notif-dot" class="notif-dot" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <main class="home-main">
+      <!-- Greeting Card -->
+      <section class="greeting-card">
+        <div role="img" aria-label="Foto profil default" class="greeting-avatar">
+          <span class="material-symbols-outlined greeting-avatar__icon" aria-hidden="true">person</span>
+        </div>
+        <div class="greeting-copy">
+          <div class="greeting-title-row">
+            <h1 id="home-greeting" class="greeting-title">Halo, Bilqis!</h1>
+            <span class="material-symbols-outlined icon-filled greeting-sparkle" aria-hidden="true">auto_awesome</span>
+          </div>
+          <p id="home-subtitle" class="greeting-subtitle">Siap merawat kulit hari ini?</p>
+        </div>
+      </section>
+
+      <!-- Main Scan CTA Banner -->
+      <a href="scan.html" class="scan-banner">
+        <div class="scan-banner__copy">
+          <h2 class="scan-banner__title">Scan Kulit Sekarang →</h2>
+          <p class="scan-banner__subtitle">Dapatkan analisis wajah instan</p>
+        </div>
+        <div class="scan-banner__icon-wrap">
+          <span class="material-symbols-outlined scan-banner__icon" aria-hidden="true">photo_camera</span>
+        </div>
+      </a>
+
+      <!-- 3 Horizontal Feature Cards -->
+      <section class="feature-grid" aria-label="Menu cepat">
+        <a href="progress.html" class="feature-card">
+          <span class="feature-card__icon-wrap feature-card__icon-wrap--pink">
+            <span class="material-symbols-outlined feature-card__icon" aria-hidden="true">history</span>
+          </span>
+          <span class="feature-card__label">Riwayat Analisis</span>
+        </a>
+
+        <a href="routine.html" class="feature-card">
+          <span class="feature-card__icon-wrap feature-card__icon-wrap--mint">
+            <span class="material-symbols-outlined feature-card__icon" aria-hidden="true">checklist</span>
+          </span>
+          <span class="feature-card__label">Rutinitas Kulit</span>
+        </a>
+
+        <a href="recommendations.html" class="feature-card">
+          <span class="feature-card__icon-wrap feature-card__icon-wrap--pink">
+            <span class="material-symbols-outlined feature-card__icon" aria-hidden="true">science</span>
+          </span>
+          <span class="feature-card__label">Rekomendasi Kandungan</span>
+        </a>
+      </section>
+
+      <!-- Daily Tips Card -->
+      <section class="tips-section">
+        <div class="tips-header">
+          <div class="tips-title-row">
+            <h2 class="tips-title">Tips Hari Ini</h2>
+            <span class="material-symbols-outlined icon-filled tips-sparkle" aria-hidden="true">auto_awesome</span>
+          </div>
+          <span id="daily-tip-badge" class="tips-badge">Harian</span>
+        </div>
+
+        <article class="tips-card">
+          <span class="tips-card__icon-box">
+            <span id="daily-tip-icon" class="material-symbols-outlined tips-card__icon" aria-hidden="true">water_drop</span>
+          </span>
+          <p id="daily-tip-text" class="tips-card__text">
+            Minum air putih yang cukup untuk kulit lembap &amp; glowing!
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <nav aria-label="Navigasi utama" class="bottom-nav">
+      <a href="dashboard.html" aria-current="page" class="nav-item is-active">
+        <span class="material-symbols-outlined icon-filled nav-item__icon" aria-hidden="true">home</span>
+        <span class="nav-item__label">Beranda</span>
+      </a>
+      <a href="routine.html" class="nav-item">
+        <span class="material-symbols-outlined nav-item__icon" aria-hidden="true">check_circle</span>
+        <span class="nav-item__label">Daily Routine</span>
+      </a>
+      <a href="progress.html" class="nav-item">
+        <span class="material-symbols-outlined nav-item__icon" aria-hidden="true">monitoring</span>
+        <span class="nav-item__label">Progress</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <span class="material-symbols-outlined nav-item__icon" aria-hidden="true">person</span>
+        <span class="nav-item__label">Profil</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
