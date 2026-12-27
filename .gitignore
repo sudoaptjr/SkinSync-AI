@@ -1,8 +1,25 @@
-﻿.env
-.env.*
-!.env.example
+# Dependencies
+node_modules/
+Backend/node_modules/
+
+# Environment & Secrets
+.env
 Backend/.env
-__pycache__/
-*.pyc
-venv/
-.venv/
+
+# Local SQLite Database
+*.db
+*.db-shm
+*.db-wal
+skinsync.db
+Backend/skinsync.db
+
+# User Uploads (kecuali .gitkeep)
+uploads/*
+!uploads/.gitkeep
+Backend/uploads/*
+!Backend/uploads/.gitkeep
+!Backend/uploads/default-avatar.png
+
+# OS & Logs
+.DS_Store
+*.log

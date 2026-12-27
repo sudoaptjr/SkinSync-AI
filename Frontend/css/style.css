@@ -1,0 +1,45 @@
+/* SkinSync AI — Global Design System Tokens (Soft Pastel 3D Skincare) */
+:root {
+  --bg-blush: #FFF0F2;
+  --primary-coral: #F07890;
+  --primary-coral-dark: #E9758F;
+  --accent-mint: #E5F4F0;
+  --surface-card: #FFFFFF;
+  --border-soft: #F3D6DC;
+  --text-main: #2E2427;
+  --text-muted: #7A656B;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 28px rgba(240, 120, 144, 0.12);
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+button,
+a,
+input[type="checkbox"] {
+  touch-action: manipulation;
+}
+
+.skinsync-global-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%);
+  max-width: min(390px, calc(100vw - 32px));
+  background: rgba(46, 36, 39, 0.92);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 10px 16px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  z-index: 9999;
+  text-align: center;
+  pointer-events: none;
+}

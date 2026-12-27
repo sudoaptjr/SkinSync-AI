@@ -1,5 +1,6 @@
-﻿require('dotenv').config();
+﻿require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
@@ -68,6 +69,9 @@ function authMiddleware(req, res, next) {
   }
   next();
 }
+
+const uploadDir = path.join(__dirname, 'uploads');
+if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, path.join(__dirname, 'uploads')),
@@ -509,6 +513,54 @@ app.put('/api/profile/:userId', authMiddleware, (req, res) => {
     if (err.message.includes('UNIQUE constraint failed')) {
       return res.status(409).json({ success: false, message: 'Username sudah digunakan.' });
     }
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+
+app.patch('/api/profile/settings', authMiddleware, (req, res) => {
+  try {
+    const uid = req.body.user_id || req.user?.userId;
+    const { notif_enabled, language } = req.body;
+    const current = db.prepare('SELECT * FROM users WHERE id = ?').get(uid);
+
+    if (!current) {
+      return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan.' });
+    }
+
+    const nextNotif = notif_enabled !== undefined ? (Number(notif_enabled) ? 1 : 0) : current.notif_enabled;
+    const nextLang = language === 'en' || language === 'id' ? language : current.language;
+
+    db.prepare('UPDATE users SET notif_enabled = ?, language = ? WHERE id = ?').run(nextNotif, nextLang, uid);
+    const updated = db.prepare(
+      'SELECT id, email, username, nickname, avatar_url, auth_provider, notif_enabled, language, created_at FROM users WHERE id = ?'
+    ).get(uid);
+
+    res.json({ success: true, data: updated });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+app.post('/api/profile/:userId/avatar', authMiddleware, upload.single('avatar'), (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'File foto profil wajib diunggah.' });
+    }
+    const uid = req.params.userId;
+    const current = db.prepare('SELECT id FROM users WHERE id = ?').get(uid);
+    if (!current) {
+      return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan.' });
+    }
+
+    const avatarUrl = `/uploads/${req.file.filename}`;
+    db.prepare('UPDATE users SET avatar_url = ? WHERE id = ?').run(avatarUrl, uid);
+    const updated = db.prepare(
+      'SELECT id, email, username, nickname, avatar_url, auth_provider, notif_enabled, language, created_at FROM users WHERE id = ?'
+    ).get(uid);
+
+    res.json({ success: true, data: updated });
+  } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
 });

@@ -8,6 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/splash.css">
 </head>
 <body>
@@ -67,5 +68,31 @@
       </div>
     </footer>
   </main>
+  <script>
+    (async () => {
+      const token = localStorage.getItem('skinsync_token');
+      const rawUser = localStorage.getItem('skinsync_user');
+      const storedId = localStorage.getItem('skinsync_user_id');
+      if (!token || (!storedId && !rawUser)) return;
+      try {
+        const user = rawUser ? JSON.parse(rawUser) : {};
+        const userId = storedId || user.id || user.user_id;
+        if (!userId) return;
+        const res = await fetch(`/api/identity/${userId}`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (res.status === 401) {
+          localStorage.removeItem('skinsync_token');
+          localStorage.removeItem('skinsync_user');
+          return;
+        }
+        const json = await res.json();
+        setTimeout(() => {
+          window.location.replace(json.success && json.data ? 'dashboard.html' : 'identity.html');
+        }, 900);
+      } catch (_) {}
+    })();
+  </script>
+  <script src="../js/api.js"></script>
 </body>
 </html>

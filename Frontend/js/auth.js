@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const errorBox = document.getElementById('auth-error');
   const forgotLink = document.getElementById('forgot-link');
   const authForm = document.getElementById('auth-form');
+  const submitBtn = authForm?.querySelector('button[type="submit"]');
 
   if (!authForm) return;
 
@@ -24,7 +25,33 @@ document.addEventListener('DOMContentLoaded', () => {
     errorBox.hidden = !message;
   };
 
-  // Ubah tampilan antara mode Masuk dan Daftar
+  const setLoading = (loading) => {
+    if (submitBtn) submitBtn.disabled = loading;
+    if (submitText) {
+      submitText.textContent = loading
+        ? 'Memproses...'
+        : isRegisterMode
+          ? 'Daftar Akun'
+          : 'Masuk';
+    }
+  };
+
+  const saveSession = (data, extra = {}) => {
+    localStorage.setItem('skinsync_token', data.token);
+    localStorage.setItem('skinsync_user_id', String(data.user_id));
+    localStorage.setItem(
+      'skinsync_user',
+      JSON.stringify({
+        id: data.user_id,
+        user_id: data.user_id,
+        username: data.username,
+        nickname: extra.nickname || data.username,
+        email: extra.email || '',
+        auth_provider: extra.auth_provider || 'local'
+      })
+    );
+  };
+
   const setMode = (registerMode) => {
     isRegisterMode = registerMode;
     showError('');
@@ -71,14 +98,13 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   });
 
-  // Lupa password (informasi sementara sebelum fitur reset email tersedia)
   forgotLink?.addEventListener('click', (event) => {
     event.preventDefault();
     showError('Fitur reset kata sandi belum aktif pada mode lokal. Gunakan akun terdaftar atau daftar baru.');
   });
 
-  // Validasi dan simpan sesi saat submit
-  authForm.addEventListener('submit', (event) => {
+  // Submit Login / Register ke Backend REST API
+  authForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     showError('');
 
@@ -105,42 +131,165 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const finalUsername = username || email.split('@')[0];
+    setLoading(true);
     try {
-      localStorage.setItem('skinsync_token', 'local-dev-token');
-      localStorage.setItem(
-        'skinsync_user',
-        JSON.stringify({
-          username: finalUsername,
-          nickname: finalUsername,
-          email
-        })
-      );
-    } catch {
-      // Tetap lanjutkan navigasi
-    }
+      const endpoint = isRegisterMode ? '/api/auth/register' : '/api/auth/login';
+      const payload = isRegisterMode
+        ? { email, password, username, nickname: username, auth_provider: 'local' }
+        : { email, password };
 
-    window.location.href = isRegisterMode ? 'identity.html' : 'dashboard.html';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+
+      if (!res.ok || !json.success) {
+        showError(json.message || 'Autentikasi gagal. Periksa kembali data kamu.');
+        return;
+      }
+
+      saveSession(json.data, { email, nickname: username || json.data.username });
+      const nextPage = isRegisterMode
+        ? 'identity.html'
+        : json.data.has_identity
+          ? 'dashboard.html'
+          : 'identity.html';
+      window.location.href = nextPage;
+    } catch {
+      showError('Tidak dapat terhubung ke server. Pastikan backend berjalan di port 3000.');
+    } finally {
+      setLoading(false);
+    }
   });
 
-  // Masuk cepat Google / Apple
-  const handleSocialLogin = (provider) => {
-    try {
-      localStorage.setItem('skinsync_token', `local-${provider}-token`);
-      localStorage.setItem(
-        'skinsync_user',
-        JSON.stringify({
-          username: 'bilqisnasywa',
-          nickname: 'Bilqis Nasywa',
-          email: 'bilqisnasywa@email.com',
+  // Masuk cepat Google / Apple (modal input bersih, aman untuk Android WebView / APK)
+  const openSocialModal = (provider) => {
+    const existing = document.getElementById('skinsync-social-modal');
+    if (existing) existing.remove();
+
+    const providerLabel = provider === 'apple' ? 'Apple' : 'Google';
+    const overlay = document.createElement('div');
+    overlay.id = 'skinsync-social-modal';
+    overlay.style.cssText =
+      'position:fixed;inset:0;background:rgba(45,42,50,0.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999;backdrop-filter:blur(4px);';
+
+    overlay.innerHTML = `
+      <div role="dialog" aria-modal="true" aria-labelledby="social-modal-title"
+        style="width:100%;max-width:360px;background:#FFFFFF;border-radius:20px;padding:22px;border:1px solid #F3DDE1;box-shadow:0 14px 36px rgba(240,120,144,0.2);font-family:'Plus Jakarta Sans','Inter',sans-serif;color:#2D2A32;">
+        <h3 id="social-modal-title" style="margin:0 0 6px;font-size:18px;font-weight:700;">Masuk dengan ${providerLabel}</h3>
+        <p style="margin:0 0 14px;font-size:13px;color:#7A7280;line-height:1.45;">
+          Masukkan email akun ${providerLabel} kamu. Jika pengguna baru, lengkapi username (tanpa perlu password).
+        </p>
+        <form id="social-auth-form" style="display:flex;flex-direction:column;gap:10px;">
+          <input id="social-email" type="email" required placeholder="Email akun ${providerLabel}"
+            style="height:44px;padding:0 14px;border-radius:14px;border:1px solid #F3DDE1;font-size:14px;outline:none;">
+          <input id="social-username" type="text" placeholder="Username (wajib untuk akun baru, min. 3 karakter)"
+            style="height:44px;padding:0 14px;border-radius:14px;border:1px solid #F3DDE1;font-size:14px;outline:none;">
+          <input id="social-nickname" type="text" placeholder="Nama panggilan (opsional)"
+            style="height:44px;padding:0 14px;border-radius:14px;border:1px solid #F3DDE1;font-size:14px;outline:none;">
+          <p id="social-error" hidden style="margin:2px 0 0;font-size:12px;color:#E11D48;"></p>
+          <div style="display:flex;gap:10px;margin-top:6px;">
+            <button type="button" id="social-cancel"
+              style="flex:1;height:44px;border-radius:999px;border:1px solid #F3DDE1;background:#FFF0F2;color:#2D2A32;font-weight:600;cursor:pointer;">Batal</button>
+            <button type="submit" id="social-submit"
+              style="flex:1;height:44px;border-radius:999px;border:none;background:#F07890;color:#FFFFFF;font-weight:600;cursor:pointer;">Lanjutkan</button>
+          </div>
+        </form>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+    const emailEl = overlay.querySelector('#social-email');
+    const userEl = overlay.querySelector('#social-username');
+    const nickEl = overlay.querySelector('#social-nickname');
+    const errEl = overlay.querySelector('#social-error');
+    const submitEl = overlay.querySelector('#social-submit');
+    const closeModal = () => overlay.remove();
+
+    overlay.querySelector('#social-cancel')?.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+    emailEl?.focus();
+
+    overlay.querySelector('#social-auth-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errEl.hidden = true;
+
+      const email = emailEl.value.trim().toLowerCase();
+      const username = userEl.value.trim();
+      const nickname = nickEl.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailPattern.test(email)) {
+        errEl.textContent = 'Masukkan alamat email yang valid.';
+        errEl.hidden = false;
+        return;
+      }
+
+      submitEl.disabled = true;
+      submitEl.textContent = 'Memproses...';
+
+      try {
+        let res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        let json = await res.json();
+
+        if (res.status === 400) {
+          errEl.textContent = 'Email ini sudah terdaftar dengan kata sandi. Silakan masuk lewat tab Masuk.';
+          errEl.hidden = false;
+          return;
+        }
+
+        if (res.status === 401) {
+          if (username.length < 3) {
+            errEl.textContent = 'Akun baru terdeteksi. Isi username minimal 3 karakter untuk mendaftar.';
+            errEl.hidden = false;
+            userEl.focus();
+            return;
+          }
+
+          res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email,
+              username,
+              nickname: nickname || username,
+              auth_provider: provider
+            })
+          });
+          json = await res.json();
+        }
+
+        if (!res.ok || !json.success) {
+          errEl.textContent = json.message || `Gagal masuk dengan ${providerLabel}.`;
+          errEl.hidden = false;
+          return;
+        }
+
+        saveSession(json.data, {
+          email,
+          nickname: nickname || json.data.username,
           auth_provider: provider
-        })
-      );
-    } catch {
-      // Tetap lanjutkan navigasi
-    }
-    window.location.href = 'identity.html';
+        });
+        closeModal();
+        window.location.href = json.data.has_identity ? 'dashboard.html' : 'identity.html';
+      } catch {
+        errEl.textContent = 'Tidak dapat terhubung ke server. Pastikan koneksi backend aktif.';
+        errEl.hidden = false;
+      } finally {
+        submitEl.disabled = false;
+        submitEl.textContent = 'Lanjutkan';
+      }
+    });
   };
+
+  const handleSocialLogin = (provider) => openSocialModal(provider);
+
 
   document.getElementById('btn-google')?.addEventListener('click', () => handleSocialLogin('google'));
   document.getElementById('btn-apple')?.addEventListener('click', () => handleSocialLogin('apple'));

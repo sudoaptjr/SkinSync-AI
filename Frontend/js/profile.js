@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   const DEFAULT_PROFILE = {
-    nickname: 'Bilqis Nasywa',
-    username: 'bilqisnasywa',
-    email: 'bilqisnasywa@email.com',
+    nickname: 'Pengguna SkinSync',
+    username: 'pengguna',
+    email: '-',
     avatar_url: '',
     notif_enabled: 1,
     language: 'id'
@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let profileState = { ...DEFAULT_PROFILE };
   let pendingAvatarUrl = '';
+  let pendingAvatarFile = null;
   let toastTimer = null;
 
   const showToast = (message) => {
@@ -103,6 +104,97 @@ document.addEventListener('DOMContentLoaded', () => {
       languageValueEl.textContent = isEnglish ? 'English' : 'Bahasa Indonesia';
     }
     document.documentElement.lang = isEnglish ? 'en' : 'id';
+    applyLanguage(isEnglish ? 'en' : 'id');
+  };
+
+
+  // Kamus terjemahan antarmuka ID / EN (FR-08)
+  const I18N_MAP = {
+    id: {
+      'Profil Pengguna': 'Profil Pengguna',
+      'User Profile': 'Profil Pengguna',
+      'Edit Profil': 'Edit Profil',
+      'Edit Profile': 'Edit Profil',
+      'Identitas Kulit': 'Identitas Kulit',
+      'Skin Identity': 'Identitas Kulit',
+      'Notifikasi': 'Notifikasi',
+      'Notifications': 'Notifikasi',
+      'Bahasa': 'Bahasa',
+      'Language': 'Bahasa',
+      'Tentang SkinSync AI': 'Tentang SkinSync AI',
+      'About SkinSync AI': 'Tentang SkinSync AI',
+      'Bantuan & FAQ': 'Bantuan & FAQ',
+      'Help & FAQ': 'Bantuan & FAQ',
+      'Keluar Akun': 'Keluar Akun',
+      'Log Out': 'Keluar Akun'
+    },
+    en: {
+      'Profil Pengguna': 'User Profile',
+      'User Profile': 'User Profile',
+      'Edit Profil': 'Edit Profile',
+      'Edit Profile': 'Edit Profile',
+      'Identitas Kulit': 'Skin Identity',
+      'Skin Identity': 'Skin Identity',
+      'Notifikasi': 'Notifications',
+      'Notifications': 'Notifications',
+      'Bahasa': 'Language',
+      'Language': 'Language',
+      'Tentang SkinSync AI': 'About SkinSync AI',
+      'About SkinSync AI': 'About SkinSync AI',
+      'Bantuan & FAQ': 'Help & FAQ',
+      'Help & FAQ': 'Help & FAQ',
+      'Keluar Akun': 'Log Out',
+      'Log Out': 'Log Out'
+    }
+  };
+
+  const applyLanguage = (lang) => {
+    const dict = I18N_MAP[lang === 'en' ? 'en' : 'id'];
+    document.querySelectorAll('h1, h2, h3, span, a, button, p').forEach((el) => {
+      if (el.children.length > 0) return;
+      const txt = el.textContent.trim();
+      if (dict[txt]) el.textContent = dict[txt];
+    });
+    try { localStorage.setItem('skinsync_lang', lang === 'en' ? 'en' : 'id'); } catch {}
+  };
+
+  const syncSettingsToServer = async (settingsPayload) => {
+    const userId = localStorage.getItem('skinsync_user_id');
+    const token = localStorage.getItem('skinsync_token');
+    if (!userId || !token) return false;
+    try {
+      const res = await fetch('/api/profile/settings', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ user_id: Number(userId), ...settingsPayload })
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  };
+
+  const uploadAvatarToServer = async (file) => {
+    const userId = localStorage.getItem('skinsync_user_id');
+    const token = localStorage.getItem('skinsync_token');
+    if (!userId || !token || !file) return null;
+    try {
+      const formData = new FormData();
+      formData.append('avatar', file);
+      const res = await fetch(`/api/profile/${encodeURIComponent(userId)}/avatar`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData
+      });
+      if (!res.ok) return null;
+      const json = await res.json();
+      return json?.success && json.data?.avatar_url ? json.data.avatar_url : null;
+    } catch {
+      return null;
+    }
   };
 
   const saveLocalProfile = () => {
@@ -169,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
     applyProfileToUI();
     saveLocalProfile();
 
-    await syncProfileToServer({ notif_enabled: profileState.notif_enabled });
+    await syncSettingsToServer({ notif_enabled: profileState.notif_enabled });
     showToast(next ? 'Notifikasi pengingat diaktifkan.' : 'Notifikasi pengingat dinonaktifkan.');
   });
 
@@ -189,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
     applyProfileToUI();
     saveLocalProfile();
 
-    await syncProfileToServer({ language: profileState.language });
+    await syncSettingsToServer({ language: profileState.language });
     showToast(
       profileState.language === 'en'
         ? 'Preferensi bahasa diubah ke English.'
@@ -248,6 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    pendingAvatarFile = file;
     const reader = new FileReader();
     reader.onload = () => {
       pendingAvatarUrl = String(reader.result || '');
@@ -278,9 +371,15 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    let finalAvatarUrl = pendingAvatarUrl;
+    if (pendingAvatarFile) {
+      const uploadedUrl = await uploadAvatarToServer(pendingAvatarFile);
+      if (uploadedUrl) finalAvatarUrl = uploadedUrl;
+    }
+
     profileState.nickname = nickname;
     profileState.username = username;
-    profileState.avatar_url = pendingAvatarUrl;
+    profileState.avatar_url = finalAvatarUrl;
 
     applyProfileToUI();
     saveLocalProfile();

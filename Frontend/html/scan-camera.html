@@ -7,6 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/scan-camera.css">
 </head>
 <body>
@@ -16,7 +17,7 @@
       <video id="camera-feed" class="camera-video is-mirrored" autoplay playsinline muted></video>
     </div>
     <canvas id="capture-canvas" hidden></canvas>
-    <input id="gallery-input" type="file" accept="image/*" hidden>
+    <input id="gallery-input" type="file" accept="image/*" capture="user" hidden>
 
     <!-- Top Controls -->
     <header class="camera-header">
@@ -78,6 +79,7 @@
 
   <!-- Toast Info -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="../js/api.js"></script>
 
   <script src="../js/scan-camera.js"></script>
 </body>
