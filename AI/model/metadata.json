@@ -1,0 +1,16 @@
+{
+  "model_name": "SkinSync_MobileNetV2",
+  "dataset": "killa92/facial-skin-analysis-and-type-classification",
+  "img_size": [
+    224,
+    224
+  ],
+  "class_names": [
+    "combination",
+    "dry",
+    "normal",
+    "oily"
+  ],
+  "test_accuracy": 0.5012,
+  "trained_at": "2026-12-26T11:05:56.244783"
+}
