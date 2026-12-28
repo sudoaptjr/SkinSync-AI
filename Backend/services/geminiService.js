@@ -119,53 +119,29 @@ async function analyzeFace(imagePath, mimeType, skinProfile) {
       ? 'PENGGUNA SEDANG HAMIL/MENYUSUI. DILARANG KERAS merekomendasikan Retinol, Retinoid, Tretinoin, Adapalene, Hydroquinone, atau Salicylic Acid dosis tinggi. Hanya rekomendasikan bahan yang 100% aman untuk kehamilan seperti Niacinamide, Ceramide, Hyaluronic Acid, Centella Asiatica, atau Azelaic Acid.'
       : 'Rekomendasikan bahan aktif skincare yang aman, efektif, dan sesuai dengan anggaran bulanan pengguna.';
 
-  const systemInstruction = `
-Anda adalah asisten analisis dermatologi visual untuk aplikasi SkinSync AI.
-${pregnancyGuardrail}
-
-Kembalikan HANYA JSON valid (tanpa markdown) dengan struktur persis berikut:
-{
-  "detected_skin_type": "Kering | Berminyak | Kombinasi | Sensitif | Normal",
-  "acne_category": "Tidak Ada | Komedo | Papula | Pustula | Nodul/Kistik | Campuran",
-  "skin_issues": ["Kulit Kering", "Acne Ringan"],
-  "summary_text": "Penjelasan ramah 2-3 kalimat dalam Bahasa Indonesia mengenai kondisi kulit pengguna.",
-  "primary_advice": "Saran utama maksimal 4 kata",
-  "health_score": 85,
-  "recommendations": [
-    {
-      "ingredient_name": "Niacinamide",
-      "benefit": "Membantu mencerahkan dan memperkuat skin barrier.",
-      "usage_time": "Pagi & Malam",
-      "safety_note": "Aman untuk kulit sensitif & ibu hamil"
-    }
-  ]
-}
-`;
-
-  const userPrompt = `Analisis kondisi kulit wajah pada foto ini.
-Profil Pengguna:
-- Tipe Kulit Awal: ${skinProfile.skin_type}
-- Status Hamil/Menyusui: ${Number(skinProfile.is_pregnant) === 1 ? 'Ya' : 'Tidak'}
-- Anggaran Skincare Bulanan: ${skinProfile.monthly_budget}
-- Umur: ${skinProfile.age} tahun
-
-Berikan minimal 3 rekomendasi bahan aktif yang relevan.`;
-
-  const response = await ai.models.generateContent({
-    model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
-    contents: [
-      {
-        inlineData: {
-          data: imageBase64,
-          mimeType
-        }
-      },
-      userPrompt
-    ],
-    config: {
-      systemInstruction,
-      responseMimeType: 'application/json'
-    }
+  const styles=[
+    'Amati area T-zone & pipi, gunakan nada hangat dan suportif.',
+    'Amati tekstur, pori, dan kilau alami, gunakan gaya seperti teman skincare yang ramah.',
+    'Amati kelembapan dan tanda kemerahan, gunakan gaya edukatif yang ringkas.',
+    'Amati kecerahan dan kesegaran wajah, gunakan pembukaan kalimat yang segar dan positif.',
+    'Amati keseimbangan minyak-air dan skin barrier, gunakan bahasa santai namun informatif.'
+  ];
+  const styleHint=styles[Math.floor(Math.random()*styles.length)];
+  const systemInstruction=`Kamu asisten analisis kulit visual SkinSync AI. ${pregnancyGuardrail}
+ATURAN WAJIB AGAR HASIL AKURAT & BERAGAM:
+1. Nilai kondisi LANGSUNG dari foto (minyak, kering, kemerahan, komedo, jerawat, pori, tekstur, kecerahan). Jangan sekadar menyalin "Tipe Kulit Awal" bila foto tampak berbeda.
+2. Variasikan kalimat summary_text (2-3 kalimat Bahasa Indonesia natural) & benefit. HINDARI memulai dengan "Kulit Anda terlihat..." atau "Kulit Anda tampak...". Sebut detail visual spesifik yang terlihat.
+3. Gunakan health_score objektif & bervariasi (JANGAN selalu 82/85): 90-96 (sangat bersih & merata), 76-89 (sehat, keluhan ringan), 58-75 (jerawat ringan-sedang/kemerahan/kering atau berminyak nyata), 35-57 (jerawat meradang/iritasi kuat).
+4. primary_advice maksimal 4 kata, spesifik & tidak monoton.
+Kembalikan HANYA JSON valid:
+{"detected_skin_type":"Kering | Berminyak | Kombinasi | Sensitif | Normal","acne_category":"Tidak Ada | Komedo | Papula | Pustula | Nodul/Kistik | Campuran","skin_issues":["masalah spesifik 1","masalah spesifik 2"],"summary_text":"2-3 kalimat ramah & variatif","primary_advice":"Maksimal 4 kata","health_score":74,"recommendations":[{"ingredient_name":"Nama Bahan","benefit":"Manfaat spesifik 1 kalimat","usage_time":"Pagi | Malam | Pagi & Malam","safety_note":"Catatan keamanan"}]}`;
+  const userPrompt=`Analisis foto wajah ini. Gaya ulasan: ${styleHint}
+Profil: Tipe awal=${skinProfile.skin_type}, Hamil/Menyusui=${Number(skinProfile.is_pregnant)===1?'Ya':'Tidak'}, Budget=${skinProfile.monthly_budget}, Umur=${skinProfile.age} thn.
+Berikan 3-4 rekomendasi bahan aktif yang relevan & tidak monoton.`;
+  const response=await ai.models.generateContent({
+    model:process.env.GEMINI_MODEL||'gemini-3.5-flash-lite',
+    contents:[{inlineData:{data:imageBase64,mimeType}},userPrompt],
+    config:{systemInstruction,responseMimeType:'application/json',temperature:0.8,topP:0.95}
   });
 
   // Bersihkan kemungkinan pembungkus markdown sebelum parsing JSON

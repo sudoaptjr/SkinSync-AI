@@ -100,7 +100,7 @@ body {
 .camera-video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -357,3 +357,10 @@ body {
   box-shadow: var(--shadow-control);
   z-index: 60;
 }
+/* unzoom-fix */
+.camera-backdrop{background:#000;overflow:hidden;}
+.camera-video{width:100%;height:100%;object-fit:contain;display:block;transform-origin:center;transition:transform .12s ease-out;}
+.zoom-bar{position:relative;z-index:20;display:flex;align-items:center;gap:8px;width:min(88%,300px);margin:0 auto 10px;padding:6px 10px;border-radius:999px;background:rgba(20,18,24,.58);backdrop-filter:blur(8px);}
+.zoom-btn{width:36px;height:36px;border:none;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px;line-height:1;cursor:pointer;}
+.zoom-slider{flex:1;accent-color:#F07890;height:6px;}
+.zoom-label{min-width:46px;height:32px;border:none;border-radius:999px;background:#F07890;color:#fff;font-size:12px;font-weight:700;cursor:pointer;}

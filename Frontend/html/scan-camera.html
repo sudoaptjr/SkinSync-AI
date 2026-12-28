@@ -8,7 +8,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/scan-camera.css">
+  <link rel="stylesheet" href="../css/scan-camera.css?v=4">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#F07890">
+  <link rel="apple-touch-icon" href="/icon-192.png">
 </head>
 <body>
   <main class="camera-screen">
@@ -17,7 +20,7 @@
       <video id="camera-feed" class="camera-video is-mirrored" autoplay playsinline muted></video>
     </div>
     <canvas id="capture-canvas" hidden></canvas>
-    <input id="gallery-input" type="file" accept="image/*" capture="user" hidden>
+    <input id="gallery-input" type="file" accept="image/*" style="position:fixed;left:-9999px;opacity:0;width:1px;height:1px;">
 
     <!-- Top Controls -->
     <header class="camera-header">
@@ -59,6 +62,7 @@
     </section>
 
     <!-- Bottom Camera Controls -->
+    <div id="zoom-bar" class="zoom-bar"><button id="zoom-out-btn" type="button" class="zoom-btn" aria-label="Perkecil">-</button><input id="zoom-slider" type="range" class="zoom-slider" min="1" max="3" step="0.1" value="1"><button id="zoom-reset-btn" type="button" class="zoom-label">1.0x</button><button id="zoom-in-btn" type="button" class="zoom-btn" aria-label="Perbesar">+</button></div>
     <footer class="camera-controls">
       <button id="gallery-btn" type="button" aria-label="Pilih dari galeri" class="btn-control">
         <span class="material-symbols-outlined icon-24" aria-hidden="true">photo_library</span>
@@ -81,6 +85,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script src="../js/api.js"></script>
 
-  <script src="../js/scan-camera.js"></script>
+  <script src="../js/scan-camera.js?v=4"></script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{});}</script>
 </body>
 </html>
