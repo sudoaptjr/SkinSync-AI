@@ -565,6 +565,19 @@ app.post('/api/profile/:userId/avatar', authMiddleware, upload.single('avatar'),
   }
 });
 
+
+// Route khusus PWA & verifikasi APK (Digital Asset Links)
+app.get('/manifest.json', (req, res) => res.sendFile(path.join(__dirname, '..', 'Frontend', 'manifest.json')));
+app.get('/sw.js', (req, res) => {
+  res.setHeader('Service-Worker-Allowed', '/');
+  res.sendFile(path.join(__dirname, '..', 'Frontend', 'sw.js'));
+});
+app.get('/.well-known/assetlinks.json', (req, res) => {
+  const file = path.join(__dirname, '..', 'Frontend', '.well-known', 'assetlinks.json');
+  if (fs.existsSync(file)) return res.sendFile(file);
+  res.status(404).json({ success: false, message: 'assetlinks.json belum dipasang.' });
+});
+
 // Error handler khusus Multer
 app.use((err, req, res, next) => {
   if (err instanceof multer.MulterError || err.message.includes('Format gambar')) {

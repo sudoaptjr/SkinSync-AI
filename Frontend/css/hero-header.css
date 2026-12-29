@@ -1,0 +1,47 @@
+/* SkinSync AI ? Curved 3D Skincare Hero Header + Parallax */
+header.ss-hero-curved{
+  position:relative !important;
+  overflow:hidden !important;
+  border-radius:0 0 32px 32px !important;
+  padding:22px 20px 24px !important;
+  min-height:196px;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+  gap:16px;
+  background:linear-gradient(135deg,#FFF0F2 0%,#FFD8E1 62%,#E5F4F0 100%) !important;
+  box-shadow:0 14px 32px rgba(240,120,144,.18) !important;
+  isolation:isolate;
+}
+.ss-hero-bg{
+  position:absolute;inset:-14% -4%;z-index:0;pointer-events:none;
+  background-position:right center;background-size:cover;background-repeat:no-repeat;
+  will-change:transform;
+}
+.ss-hero-scrim{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(96deg,rgba(255,240,242,.92) 0%,rgba(255,240,242,.74) 48%,rgba(255,240,242,.18) 78%,rgba(255,240,242,0) 100%);
+}
+header.ss-hero-curved>*:not(.ss-hero-bg):not(.ss-hero-scrim){position:relative;z-index:2}
+.ss-hero-top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+header.ss-hero-curved #home-greeting{color:#2D2A32 !important;text-shadow:0 1px 10px rgba(255,255,255,.85)}
+header.ss-hero-curved #home-subtitle{color:#6E5C66 !important;max-width:235px;line-height:1.4}
+header.ss-hero-curved #btn-notif{
+  background:rgba(255,255,255,.88) !important;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 6px 16px rgba(240,120,144,.16);
+}
+.ss-hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;max-width:74%}
+.ss-hero-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 12px;border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:.01em;
+  background:rgba(255,255,255,.88);
+  border:1px solid rgba(240,120,144,.22);
+  color:#2D2A32;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 4px 12px rgba(45,42,50,.06);
+}
+.ss-hero-pill--mint{background:rgba(229,244,240,.92);border-color:rgba(46,125,107,.24);color:#2E7D6B}
+.ss-hero-pill--coral{background:rgba(240,120,144,.14);border-color:rgba(240,120,144,.32);color:#B83B5E}
+.ss-hero-pill .material-symbols-outlined{font-size:14px}

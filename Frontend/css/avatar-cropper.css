@@ -1,0 +1,18 @@
+
+.avc-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(28,20,24,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+.avc-backdrop[hidden]{display:none}
+.avc-card{width:100%;max-width:390px;background:#FFF0F2;border-radius:24px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.28);color:#2E2427;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.avc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.avc-title{margin:0;font-size:16px;font-weight:700}
+.avc-close{width:40px;height:40px;border:none;border-radius:50%;background:#fff;color:#2E2427;font-size:20px;cursor:pointer}
+.avc-stage{width:280px;height:280px;margin:0 auto;border-radius:18px;overflow:hidden;background:#161215;touch-action:none;cursor:grab;user-select:none}
+.avc-stage:active{cursor:grabbing}
+.avc-canvas{width:280px;height:280px;display:block;touch-action:none}
+.avc-hint{margin:8px 0 10px;font-size:12px;color:#7A656B;text-align:center}
+.avc-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.avc-btn{min-width:44px;height:44px;padding:0 10px;border:1px solid #F3D6DC;border-radius:12px;background:#fff;color:#2E2427;font-size:13px;font-weight:700;cursor:pointer}
+.avc-range{flex:1;accent-color:#F07890;height:6px}
+.avc-val{min-width:44px;text-align:right;font-size:12px;font-weight:700;color:#7A656B}
+.avc-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px}
+.avc-cancel{height:44px;border:1px solid #F3D6DC;border-radius:999px;background:#fff;color:#7A656B;font-weight:700;cursor:pointer}
+.avc-apply{height:44px;border:none;border-radius:999px;background:#F07890;color:#fff;font-weight:700;cursor:pointer}
